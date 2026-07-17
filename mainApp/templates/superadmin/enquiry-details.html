@@ -1,0 +1,105 @@
+{% extends 'superadmin/index.html' %}
+{% load static %}
+{% block body %}
+<div class="container-fluid">
+    <div class="row ">
+        <!-- Page Header -->
+        <div class="col-12 mt-2">
+            <div class="page-title-box d-flex align-items-center justify-content-between">
+                <h4 class="mb-0">Enquiry Details</h4>
+                <div class="page-title-right">
+                    <a href="javascript:window.history.back();" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i> Back
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Business Details Card -->
+        <!-- Client Details Card -->
+        <div class="col-lg-8 m-auto">
+            <div class="card">
+                <div class="card-header bg-success bg-opacity-10 border-bottom border-success border-opacity-25">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="mb-0 text-success">
+                                <i class="fas fa-user-tie me-2"></i>Client Enquiry
+                            </h5>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <span class="badge bg-{% if data.admin_status %}success{% else %}warning{% endif %}">
+                                {% if data.admin_status %}Resolved{% else %}New{% endif %}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-borderless mb-0">
+                            <tbody>
+                                <tr>
+                                    <td class="fw-semibold" width="30%">Enquiry Date</td>
+                                    <td>
+                                        <i class="far fa-calendar-alt me-2 text-muted"></i>{{ data.created_at|slice:"19" }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Client Name</td>
+                                    <td>{{ data.name }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Contact Number</td>
+                                    <td>
+                                        <a href="tel:{{ data.phone }}" class="text-decoration-none">
+                                            <i class="fas fa-phone-alt me-2 text-muted"></i>{{ data.phone }}
+                                        </a>
+                                    </td>
+                                </tr>
+
+                               
+                                <tr>
+                                    <td class="fw-semibold">City</td>
+                                    <td>
+                                        {{ data.city }}
+                                    </td>
+                                </tr>
+                               
+                                <tr>
+                                    <td class="fw-semibold">Message</td>
+                                    <td class="py-3">
+                                        <div class="border p-3 rounded bg-light">
+                                            {{ data.message }}
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.03);
+        margin-bottom: 24px;
+    }
+    .card-header {
+        padding: 1rem 1.25rem;
+    }
+    .table-borderless tbody tr td {
+        padding: 0.75rem 0.5rem;
+        vertical-align: middle;
+    }
+    .table-borderless tbody tr:not(:last-child) td {
+        border-bottom: 1px solid #f0f0f0;
+    }
+</style>
+{% endblock %}

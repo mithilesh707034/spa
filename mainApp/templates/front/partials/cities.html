@@ -1,0 +1,12 @@
+<hr class="my-3">
+
+<ul class="nav nav-pills gap-2 flex-wrap">
+  {% for city in cities %}
+  <li class="nav-item">
+    <a class="nav-link text-warning"
+       href="/{{ city.state.slug }}/{{ city.slug }}/core-cutting-service/">
+      {{ city.name }}
+    </a>
+  </li>
+  {% endfor %}
+</ul>

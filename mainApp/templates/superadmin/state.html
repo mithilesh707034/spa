@@ -1,0 +1,240 @@
+{% extends 'superadmin/index.html' %}
+{% load static %}
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-white border-bottom-0 py-3">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card-title mb-0">State Management</h4>
+                        <div class="d-flex gap-2">
+                            <div class="search-box position-relative">
+                                <input type="text" id="locationSearchInput" class="form-control form-control-sm ps-4" placeholder="Search locations...">
+                                <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-2 text-muted"></i>
+                            </div>
+                            <a href="/admin/add-state" class="btn btn-primary btn-sm">
+                                <i class="fas fa-plus me-1"></i> Add State
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if data %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle" id="locationsTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="70%">State Name</th>
+                                    <th width="30%" class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="locationsTableBody">
+                                {% for item in page_posts %}
+                                <tr class="location-row">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-shrink-0 me-3">
+                                                <div class="avatar-sm rounded-circle bg-light-primary text-primary d-flex align-items-center justify-content-center">
+                                                    <i class="fas fa-map-marker-alt font-size-18"></i>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-0 location-name">{{ item.name }}</h6>
+                                                <small class="text-muted location-id">ID: {{ item.id }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <a href="/admin/update-state/{{ item.id }}" 
+                                               class="btn btn-sm btn-outline-primary" 
+                                               data-bs-toggle="tooltip" 
+                                               title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button class="btn btn-sm btn-outline-danger delete-btn" 
+                                                    data-id="{{ item.id }}"
+                                                    data-url="/admin/delete-state/{{ item.id }}"
+                                                    data-bs-toggle="tooltip" 
+                                                    title="Delete">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <div id="noLocationResults" class="text-center py-4 d-none">
+                            <i class="fas fa-search-minus fa-2x text-muted mb-3"></i>
+                            <h5>No Matching Locations Found</h5>
+                            <p class="text-muted">Try adjusting your search query</p>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <h5>No Locations Found</h5>
+                        <p class="text-muted mb-4">You haven't created any locations yet</p>
+                        <a href="/admin/add-state" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i> Add First Location
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+                <!-- Pagination -->
+                <nav class="mt-3">
+                    <ul class="pagination justify-content-center mb-0">
+                        <li class="page-item {% if not page_posts.has_previous %}disabled{% endif %}">
+                            <a class="page-link" 
+                               href="{% if page_posts.has_previous %}?page={{ page_posts.previous_page_number }}{% endif %}" 
+                               aria-label="Previous">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        
+                        {% for page_num in page_range %}
+                        <li class="page-item {% if page_posts.number == page_num %}active{% endif %}">
+                            <a class="page-link" href="?page={{ page_num }}">{{ page_num }}</a>
+                        </li>
+                        {% endfor %}
+                        
+                        <li class="page-item {% if not page_posts.has_next %}disabled{% endif %}">
+                            <a class="page-link" 
+                               href="{% if page_posts.has_next %}?page={{ page_posts.next_page_number }}{% endif %}" 
+                               aria-label="Next">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SweetAlert for delete confirmation -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    // Debounce function to improve performance
+    function debounce(func, timeout = 300){
+        let timer;
+        return (...args) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => { func.apply(this, args); }, timeout);
+        };
+    }
+
+    // Search functionality
+    function performLocationSearch() {
+        const searchTerm = document.getElementById('locationSearchInput').value.trim().toLowerCase();
+        const rows = document.querySelectorAll('#locationsTableBody .location-row');
+        const noResultsMessage = document.getElementById('noLocationResults');
+        let hasVisibleRows = false;
+
+        rows.forEach(row => {
+            const nameElement = row.querySelector('.location-name');
+            const idElement = row.querySelector('.location-id');
+            
+            const nameText = nameElement ? nameElement.textContent.toLowerCase() : '';
+            const idText = idElement ? idElement.textContent.toLowerCase() : '';
+            
+            if (nameText.includes(searchTerm) || idText.includes(searchTerm)) {
+                row.style.display = '';
+                hasVisibleRows = true;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        // Toggle no results message
+        if (noResultsMessage) {
+            if (hasVisibleRows || searchTerm === '') {
+                noResultsMessage.classList.add('d-none');
+            } else {
+                noResultsMessage.classList.remove('d-none');
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        // Set up search input event listener
+        const searchInput = document.getElementById('locationSearchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', debounce(performLocationSearch));
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    performLocationSearch();
+                }
+            });
+        }
+
+        // Delete button handler
+        document.querySelectorAll('.delete-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.getAttribute('data-id');
+                const deleteUrl = this.getAttribute('data-url');
+                confirmDelete(id, deleteUrl);
+            });
+        });
+    });
+
+    function confirmDelete(id, deleteUrl) {
+        Swal.fire({
+            title: 'Delete Location?',
+            text: "All associated data will also be removed!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = deleteUrl;
+            }
+        }).catch(error => {
+            // Fallback to native confirm if SweetAlert fails
+            if (confirm('Are you sure you want to delete this location?')) {
+                window.location.href = deleteUrl;
+            }
+        });
+    }
+</script>
+
+<style>
+    .card {
+        border-radius: 0.5rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+    .search-box {
+        width: 250px;
+    }
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 0, 0, 0.015);
+    }
+    .avatar-sm {
+        width: 40px;
+        height: 40px;
+    }
+    .bg-light-primary {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    #noLocationResults {
+        display: none;
+    }
+</style>
+{% endblock %}

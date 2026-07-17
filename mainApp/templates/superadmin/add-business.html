@@ -1,0 +1,225 @@
+{% extends 'superadmin/index.html' %}
+{% load static %}
+{% block body %}
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}">
+        {{ message }}
+    </div>
+    {% endfor %}
+{% endif %}
+
+<div class="main-contentw-100">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="text-center">Add New Business</h4>
+
+                        <form method="post" enctype="multipart/form-data" onsubmit="showLoader()">
+                            {% csrf_token %}
+
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">State <span class="text-danger">*</span></label>
+                                        <select class="form-control" id="state" name="state" required>
+                                            <option value="" selected disabled>Select State</option>
+                                            {% for state in state_list %}
+                                            <option value="{{ state.id }}">{{ state.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">City <span class="text-danger">*</span></label>
+                                        <select class="form-control" id="city" name="city" required>
+                                            <option value="" selected disabled>Select State First</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!--<div class="col-lg-3">-->
+                                <!--    <div class="mb-3">-->
+                                <!--        <label class="form-label">Email <span class="text-danger">(Optional)</span></label>-->
+                                <!--        <input type="email" class="form-control" placeholder="Email Address" name="email" >-->
+                                <!--    </div>-->
+                                <!--</div>-->
+
+                                <div class="col-lg-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Password <span class="text-danger">*</span></label>
+                                        <input type="password" class="form-control" placeholder="Password" name="password" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Business Name <span class="text-danger">*</span></label>
+                                        <input type="text" name="name" placeholder="Enter Business Name" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Phone <span class="text-danger">*</span></label>
+                                        <input type="tel" id="business_phone" name="phone" class="form-control" pattern="\d{10}" maxlength="10" title="Please enter a valid 10-digit phone number" required oninput="validatePhone()">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Address</label>
+                                        <input type="text" name="address" placeholder="Enter Business Address" class="form-control">
+                                    </div>
+                                </div>
+
+                               
+
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Image-1</label>
+                                        <input type="file" accept=".jpg,.jpeg,.webp,.png" name="image1" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Image-2</label>
+                                        <input type="file" accept=".jpg,.jpeg,.webp,.png" name="image2" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Image-3</label>
+                                        <input type="file" accept=".jpg,.jpeg,.webp,.png" name="image3" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Image-4</label>
+                                        <input type="file" accept=".jpg,.jpeg,.webp,.png" name="image4" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Image-5</label>
+                                        <input type="file" accept=".jpg,.jpeg,.webp,.png" name="image5" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">About Business</label>
+                                        <textarea rows="5" name="aboutus" class="form-control" placeholder="Describe your business"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary mt-3" style="padding: 6px 50px;" id="submitBtn">Add</button>
+                            </div>
+                        </form>
+
+                        <div id="loader" style="display:none; text-align:center; margin-top:20px;">
+                            <div class="loader"></div>
+                        </div>
+
+                        <style>
+                            .loader {
+                                border: 4px solid #f3f3f3;
+                                border-top: 4px solid #3498db;
+                                border-radius: 50%;
+                                width: 50px;
+                                height: 50px;
+                                animation: spin 1s linear infinite;
+                                margin: 0 auto;
+                                z-index: 999;
+                            }
+
+                            @keyframes spin {
+                                0% { transform: rotate(0deg); }
+                                100% { transform: rotate(360deg); }
+                            }
+                        </style>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const statesCitiesData = {
+    {% for state in state_list %}
+    '{{ state.id }}': [
+        {% for city in state.city_set.all %}
+        { id: '{{ city.id }}', name: '{{ city.name }}' }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ]{% if not forloop.last %},{% endif %}
+    {% endfor %}
+};
+
+function validatePhone() {
+    const phoneInput = document.getElementById('business_phone');
+    let phoneValue = phoneInput.value.replace(/\D/g, '');
+    if (phoneValue.length > 10) {
+        phoneValue = phoneValue.slice(0, 10);
+    }
+    phoneInput.value = phoneValue;
+    if (phoneValue.length !== 10) {
+        phoneInput.setCustomValidity('Please enter a valid 10-digit phone number.');
+    } else {
+        phoneInput.setCustomValidity('');
+    }
+}
+
+function showLoader() {
+    const submitButton = document.getElementById('submitBtn');
+    const loader = document.getElementById('loader');
+    if (submitButton) {
+        submitButton.disabled = true;
+    }
+    if (loader) {
+        loader.style.display = 'block';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const stateSelect = document.getElementById('state');
+    const citySelect = document.getElementById('city');
+
+    stateSelect.addEventListener('change', function () {
+        const selectedState = this.value;
+        const cities = statesCitiesData[selectedState] || [];
+
+        citySelect.innerHTML = '<option value="" selected disabled>Select City</option>';
+        cities.forEach(function (city) {
+            const option = document.createElement('option');
+            option.value = city.id;
+            option.textContent = city.name;
+            citySelect.appendChild(option);
+        });
+    });
+
+    if (window.tinymce) {
+        tinymce.init({
+            selector: 'textarea[name="aboutus"]',
+            plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+            toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+            convert_urls: false
+        });
+    }
+});
+</script>
+
+{% endblock %}

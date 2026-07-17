@@ -1,0 +1,384 @@
+{% extends "front/index.html" %}
+{%load static%}
+{% block title %}{{blog.title}} {% endblock %}
+
+{% block meta_description %}
+  <meta name="description" content="{{blog.meta_description}}">
+{% endblock %}
+
+{% block meta_keyword %}
+  <meta name="keywords" content="{{blog.meta_keywords}}">
+{% endblock %}
+{%block content%}
+    <!-- Page content -->
+    <main class="content-wrapper">
+      <div class="container pt-4 pb-5 mb-xxl-3">
+
+        <!-- Breadcrumb -->
+        <nav class="pb-2 pb-sm-3 pb-lg-4" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/blog/{{blog.category.slug}}/">Blog</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{blog.title}}</li>
+          </ol>
+        </nav>
+
+        <style>
+          /* Page theme - cream & gold accents */
+          .content-wrapper { background: #fffaf3; color: #241a12; }
+          .breadcrumb { list-style: none; padding-left: 0; margin: 0 0 18px 0; }
+          .breadcrumb li + li::before { content: '›'; padding: 0 8px; color: #C9A96E; }
+          .breadcrumb a { color: #6b4f2a; text-decoration: none; }
+          h1.h3 { color: #241a12; font-family: 'Cormorant Garamond', serif; }
+          .figure .ratio img, .figure-img { width:100%; height:100%; object-fit:cover; display:block; }
+          .ratio.bg-body-tertiary { background: #f6efe3; border-radius: 12px; overflow: hidden; }
+          .btn-outline-secondary { border-color: rgba(201,169,110,0.12); color: #7a6e5e; }
+          .btn-outline-secondary:hover { background: rgba(201,169,110,0.06); color: #241a12; border-color: #C9A96E; }
+          .blog-content { color: #3a2e24; }
+          @media (min-width: 992px) {
+            .col-lg-8 { padding-right: 36px; }
+          }
+          /* Stronger breadcrumb/layout fixes */
+          nav[aria-label="breadcrumb"] { padding-left: 0; margin-bottom: 6px; }
+          ol.breadcrumb { margin: 0; padding: 0; display: flex; gap: 8px; align-items: center; }
+          ol.breadcrumb .breadcrumb-item { display: inline-flex; align-items: center; }
+          .figure .ratio { max-height: 420px; overflow: hidden; }
+          .figure .ratio img { width: 100%; height: 100%; object-fit: cover; display: block; }
+          h1.h3 { margin-bottom: 8px; }
+          /* Sidebar related posts: remove bullets, style links */
+          .offcanvas-body .nav { list-style: none !important; padding-left: 0 !important; margin: 0 0 1rem 0 !important; }
+          .offcanvas-body .nav .nav-item { margin: 0; padding: 0; }
+          .offcanvas-body .nav .nav-link { display: block; padding: 8px 0; color: #1f1f1f; text-decoration: none; border-bottom: 1px dashed rgba(201,169,110,0.06); }
+          .offcanvas-body .nav .nav-link:hover { color: #C9A96E; background: transparent; }
+          /* Ensure small stray markers don't appear */
+          .offcanvas-body ul, .offcanvas-body ol { list-style: none !important; }
+        </style>
+
+        <div class="row pb-2 pb-sm-3 pb-md-4 pb-lg-5">
+
+          <!-- Single post content -->
+          <div class="col-lg-8">
+            <div class="nav mb-3">
+              <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!">{{blog.category.name}}</a>
+            </div>
+            <h1 class="h3 mb-4">{{blog.heading}}</h1>
+
+            <!-- Post meta + Sharing -->
+            <div class="d-flex align-items-md-center justify-content-between border-bottom pb-4">
+              <div class="nav flex-column flex-md-row fs-sm gap-2 gap-md-3 mb-lg-2">
+                <span class="text-body-secondary">Created at {{blog.created_at|date:"F d, Y"}} | Last Update {{blog.updated_at|date:"F d, Y"}}</span>
+                <hr class="vr d-none d-md-block m-0">
+                <!-- <a class="nav-link fw-normal text-body p-0" href="#comments">8 comments</a> -->
+              </div>
+              <div class="d-flex mb-lg-2">
+
+  <!-- Facebook Share -->
+  <a class="btn btn-icon fs-base btn-outline-secondary border-0"
+     href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}"
+     target="_blank"
+     data-bs-toggle="tooltip"
+     title="Share on Facebook">
+    <i class="fi-facebook"></i>
+  </a>
+
+  <!-- WhatsApp Share -->
+  <a class="btn btn-icon fs-base btn-outline-secondary border-0"
+     href="https://api.whatsapp.com/send?text={{ blog.title }} {{ request.build_absolute_uri }}"
+     target="_blank"
+     data-bs-toggle="tooltip"
+     title="Share on WhatsApp">
+    <i class="fi-whatsapp"></i>
+  </a>
+
+  <!-- Copy Link -->
+  <button class="btn btn-icon fs-base btn-outline-secondary border-0"
+          onclick="navigator.clipboard.writeText(window.location.href);"
+          data-bs-toggle="tooltip"
+          title="Copy link">
+    <i class="fi-link"></i>
+  </button>
+
+              </div>
+            </div>
+
+            <!-- Post content -->
+            <div class="pt-4 mt-md-2">
+               <figure class="figure w-100 pt-3 pt-lg-4 mb-3">
+                <div class="ratio bg-body-tertiary mb-2" style="--fn-aspect-ratio: calc(600 / 856 * 100%)">
+                  <img src="{{blog.image}}" loading="lazy" class="figure-img rounded mb-0" alt="{{blog.title}}">
+                </div>
+              </figure>
+              <div class="blog-content">
+                {{blog.description|safe}}
+              </div>
+              
+<style>
+.blog-content {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Headings */
+.blog-content h1 { font-size: 20px; }
+.blog-content h2 { font-size: 18px; }
+.blog-content h3 { font-size: 16px; }
+
+/* Paragraph */
+.blog-content p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* Lists */
+.blog-content ul,
+.blog-content ol {
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+/* Bold text */
+.blog-content strong {
+  font-weight: 600;
+}
+
+/* Table Styling */
+.blog-content table {
+  width: auto;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+.blog-content table,
+.blog-content th,
+.blog-content td {
+  border: 1px solid #ddd;
+}
+
+.blog-content th,
+.blog-content td {
+  padding: 8px;
+  text-align: left;
+}
+</style>
+                
+              
+
+              
+              <!---Comments
+              <div class="pt-5 mt-2 mt-md-3 mt-lg-4 mt-xl-5" id="comments" style="scroll-margin-top: 70px">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                  <h2 class="h3 mb-0 me-2">8 comments</h2>
+                  <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#commentForm">
+                    <i class="fi-edit-3 fs-base ms-n1 me-2"></i>
+                    Write comment
+                  </button>
+                </div>
+                <div class="vstack gap-4">
+
+                 
+                  <div>
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                      <span class="h6 mb-0">Bessie Cooper</span>
+                      <span class="text-body-secondary fs-xs">July 07, 2024</span>
+                    </div>
+                    <p class="fs-sm pb-2 mb-1">Absolutely love the idea of using drone photography in real estate listings! The captivating perspectives and aerial views truly offer a fresh and unique way to showcase a property. It's a game-changer for sure.</p>
+                    <div class="nav align-items-center">
+                      <button type="button" class="nav-link text-body-secondary animate-scale px-0 me-n1">
+                        <i class="fi-thumbs-up fs-base animate-target me-1"></i>
+                        6
+                      </button>
+                      <hr class="vr my-2 mx-3">
+                      <button type="button" class="nav-link text-body-secondary animate-scale px-0 ms-n1">
+                        <i class="fi-thumbs-down fs-base animate-target me-1"></i>
+                        1
+                      </button>
+                    </div>
+                  </div>
+
+                
+                  <div>
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                      <span class="h6 mb-0">Andrew Richards</span>
+                      <span class="text-body-secondary fs-xs">June 19, 2024</span>
+                    </div>
+                    <p class="fs-sm pb-2 mb-1">In today's digital age, an engaging online presence is crucial for any successful real estate listing. Drones not only grab attention but also keep potential buyers immersed in the property, increasing the chances of a memorable viewing experience. </p>
+                    <div class="nav align-items-center">
+                      <button type="button" class="nav-link text-body-secondary animate-scale px-0 me-n1">
+                        <i class="fi-thumbs-up fs-base animate-target me-1"></i>
+                        8
+                      </button>
+                      <hr class="vr my-2 mx-3">
+                      <button type="button" class="nav-link text-body-secondary animate-scale px-0 ms-n1">
+                        <i class="fi-thumbs-down fs-base animate-target me-1"></i>
+                        2
+                      </button>
+                    </div>
+                  </div>
+
+                  
+                  <div>
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                      <span class="h6 mb-0">Ralph Edwards</span>
+                      <span class="text-body-secondary fs-xs">May 26, 2024</span>
+                    </div>
+                    <p class="fs-sm pb-2 mb-1">This is a fantastic read! Drone photography truly revolutionizes the way we present real estate listings. The aerial perspectives and high-quality images not only highlight the property's features but also give potential buyers a better sense of the surrounding area. It's amazing how a simple change in the way we capture photos can significantly enhance a listing's appeal and attract more interested buyers. Definitely considering this for my next property listing. Thanks for sharing!</p>
+                    <div class="nav align-items-center">
+                      <button type="button" class="nav-link text-body-secondary animate-scale px-0 me-n1">
+                        <i class="fi-thumbs-up fs-base animate-target me-1"></i>
+                        13
+                      </button>
+                      <hr class="vr my-2 mx-3">
+                      <button type="button" class="nav-link text-body-secondary animate-scale px-0 ms-n1">
+                        <i class="fi-thumbs-down fs-base animate-target me-1"></i>
+                        0
+                      </button>
+                    </div>
+                  </div>
+
+                 
+                  <div>
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                      <span class="h6 mb-0">Kathryn Murphy</span>
+                      <span class="text-body-secondary fs-xs">April 13, 2024</span>
+                    </div>
+                    <p class="fs-sm pb-2 mb-1">As someone always looking for the next big thing in real estate marketing, drone photography has my full attention. It's not just about standing out; it's about telling a story, and drones allow you to narrate the unique story of each property in a visually stunning way.</p>
+                    <div class="nav align-items-center">
+                      <button type="button" class="nav-link text-body-secondary animate-scale px-0 me-n1">
+                        <i class="fi-thumbs-up fs-base animate-target me-1"></i>
+                        24
+                      </button>
+                      <hr class="vr my-2 mx-3">
+                      <button type="button" class="nav-link text-body-secondary animate-scale px-0 ms-n1">
+                        <i class="fi-thumbs-down fs-base animate-target me-1"></i>
+                        5
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                
+                <nav class="pt-4 mt-md-2 mt-lg-3" aria-label="Comments pagination">
+                  <ul class="pagination">
+                    <li class="page-item active" aria-current="page">
+                      <span class="page-link">
+                        1
+                        <span class="visually-hidden">(current)</span>
+                      </span>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#!">2</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            -->
+            </div>
+          </div>
+
+
+          <!-- Sidebar that turns into offcanvas on screens < 992px wide (lg breakpoint) -->
+          <aside class="col-lg-4 col-xl-3 offset-xl-1">
+            <div class="offcanvas-lg offcanvas-end ps-lg-4 ps-xl-0" id="blogSidebar">
+              <div class="offcanvas-header border-bottom py-3">
+                <h3 class="h5 offcanvas-title">Sidebar</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#blogSidebar" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-body d-block">
+
+                <!-- Related posts list -->
+                <h3 class="h5 mb-2">Related posts</h3>
+                <ul class="nav flex-column gap-0">
+                  {%for item in related_blogs %}
+                  <li class="nav-item">
+                    <a class="nav-link hover-effect-underline fw-semibold border-bottom px-0 py-3" title="{{item.title}}" href="/blog-details/{{item.slug}}">{{item.title}}</a>
+                  </li>
+                  {%endfor%}
+                  
+                </ul>
+
+                
+                <!-- Top offers -->
+                <h3 class="h5 pt-4 mt-3">Book Services</h3>
+
+              <div id="book-services-container" class="vstack gap-3">
+                <!-- AJAX content will load here -->
+              </div>
+              <script>
+                  document.addEventListener("DOMContentLoaded", function() {
+                  
+                    setTimeout(function() {
+                    
+                      fetch("{% url 'ajax_book_services' %}")
+                        .then(response => response.json())
+                        .then(data => {
+                          document.getElementById("book-services-container").innerHTML = data.html;
+                        });
+                      
+                    }, 2000); // 2 second delay
+                  
+                  });
+                  </script>
+                  
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+
+        <!-- Relevant blog posts (carousel) -->
+        <div class="p-5">
+
+          <!-- Heading + Prev/next buttons -->
+          <div class="d-flex align-items-center justify-content-between pb-3 mb-2 mb-sm-3">
+            <h2 class="h3 mb-0 me-2">Also read</h2>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-icon btn-outline-secondary animate-slide-start rounded-circle me-1" id="prev" aria-label="Prev">
+                <i class="fi-chevron-left fs-lg animate-target"></i>
+              </button>
+              <button type="button" class="btn btn-icon btn-outline-secondary animate-slide-end rounded-circle" id="next" aria-label="Next">
+                <i class="fi-chevron-right fs-lg animate-target"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carousel -->
+          <div class="swiper pb-2 pb-md-3 pb-lg-4 pb-xl-5" data-swiper='{
+            "slidesPerView": 1,
+            "spaceBetween": 24,
+            "loop": true,
+            "navigation": {
+              "prevEl": "#prev",
+              "nextEl": "#next"
+            },
+            "breakpoints": {
+              "500": {
+                "slidesPerView": 2
+              },
+              "900": {
+                "slidesPerView": 3
+              }
+            }
+          }'>
+            <div class="swiper-wrapper" id="also-read-carousel">
+              <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                  setTimeout(function() {
+                    fetch("{% url 'ajax_also_read_blog' %}")
+                      .then(response => response.json())
+                      .then(data => {
+                        document.getElementById("also-read-carousel").innerHTML = data.html;
+                      });
+                  }, 3000); // 3 second delay
+                });
+                </script>
+              <!-- Article -->
+              
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+{%endblock %}

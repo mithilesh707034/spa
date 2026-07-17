@@ -1,0 +1,252 @@
+{% extends 'superadmin/index.html' %}
+{% load static %}
+{% block body %}
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}">
+        {{ message }}
+    </div>
+    {% endfor %}
+{% endif %}
+
+<div class="main-contentw-100">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="text-center">Update Business</h4>
+
+                        <form method="post" enctype="multipart/form-data" onsubmit="showLoader()">
+                            {% csrf_token %}
+
+                            <div class="row">
+                               
+
+                                <div class="col-lg-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">State <span class="text-danger">*</span></label>
+                                        <select class="form-control" id="state" name="state" required>
+                                            <option value="" disabled>Select State</option>
+                                            {% for state in state_list %}
+                                            <option value="{{ state.id }}" {% if data.city.state.id == state.id %}selected{% endif %}>
+                                                {{ state.name }}
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">City <span class="text-danger">*</span></label>
+                                        <select class="form-control" id="city" name="city" required data-selected-city="{{ data.city.id }}">
+                                            <option value="" disabled>Select City</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!--<div class="col-lg-3">-->
+                                <!--    <div class="mb-3">-->
+                                <!--        <label class="form-label">Email <span class="text-danger">(Optional)</span></label>-->
+                                <!--        <input type="email" class="form-control" name="email" value="{{ data.email }}" >-->
+                                <!--    </div>-->
+                                <!--</div>-->
+
+                                <div class="col-lg-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Business Name <span class="text-danger">*</span></label>
+                                        <input type="text" name="name" class="form-control" value="{{ data.name }}" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Phone <span class="text-danger">*</span></label>
+                                        <input type="tel" id="business_phone" name="phone" class="form-control" pattern="\d{10}" maxlength="10" title="Please enter a valid 10-digit phone number" required oninput="validatePhone()" value="{{ data.phone }}">
+                                    </div>
+                                </div>
+
+
+                                <div class="col-lg-3">
+                                    <label class="form-label">Image-1</label>
+                                    {% if data.image1 %}
+                                    <div class="mb-2">
+                                        <img src="{{ data.image1 }}" alt="Image-1" width="120" height="80" style="object-fit: cover;">
+                                    </div>
+                                    {% endif %}
+                                    <div class="mb-3">
+                                        <input type="file" accept=".jpg,.jpeg,.webp,.png" name="image1" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <label class="form-label">Image-2</label>
+                                    {% if data.image2 %}
+                                    <div class="mb-2">
+                                        <img src="{{ data.image2 }}" alt="Image-2" width="120" height="80" style="object-fit: cover;">
+                                    </div>
+                                    {% endif %}
+                                    <div class="mb-3">
+                                        <input type="file" accept=".jpg,.jpeg,.webp,.png" name="image2" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <label class="form-label">Image-3</label>
+                                    {% if data.image3 %}
+                                    <div class="mb-2">
+                                        <img src="{{ data.image3 }}" alt="Image-3" width="120" height="80" style="object-fit: cover;">
+                                    </div>
+                                    {% endif %}
+                                    <div class="mb-3">
+                                        <input type="file" accept=".jpg,.jpeg,.webp,.png" name="image3" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <label class="form-label">Image-4</label>
+                                    {% if data.image4 %}
+                                    <div class="mb-2">
+                                        <img src="{{ data.image4 }}" alt="Image-4" width="120" height="80" style="object-fit: cover;">
+                                    </div>
+                                    {% endif %}
+                                    <div class="mb-3">
+                                        <input type="file" accept=".jpg,.jpeg,.webp,.png" name="image4" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <label class="form-label">Image-5</label>
+                                    {% if data.image5 %}
+                                    <div class="mb-2">
+                                        <img src="{{ data.image5 }}" alt="Image-5" width="120" height="80" style="object-fit: cover;">
+                                    </div>
+                                    {% endif %}
+                                    <div class="mb-3">
+                                        <input type="file" accept=".jpg,.jpeg,.webp,.png" name="image5" class="form-control">
+                                    </div>
+                                </div>
+                                 
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">About Business</label>
+                                        <textarea rows="5" name="aboutus" class="form-control" placeholder="Describe your business">{{ data.aboutus|safe }}</textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary mt-3" style="padding: 6px 50px;" id="submitBtn">Update</button>
+                            </div>
+                        </form>
+
+                        <div id="loader" style="display:none; text-align:center; margin-top:20px;">
+                            <div class="loader"></div>
+                        </div>
+
+                        <style>
+                            .loader {
+                                border: 4px solid #f3f3f3;
+                                border-top: 4px solid #3498db;
+                                border-radius: 50%;
+                                width: 50px;
+                                height: 50px;
+                                animation: spin 1s linear infinite;
+                                margin: 0 auto;
+                                z-index: 999;
+                            }
+
+                            @keyframes spin {
+                                0% { transform: rotate(0deg); }
+                                100% { transform: rotate(360deg); }
+                            }
+                        </style>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const statesCitiesData = {
+    {% for state in state_list %}
+    '{{ state.id }}': [
+        {% for city in state.city_set.all %}
+        { id: '{{ city.id }}', name: '{{ city.name }}' }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ]{% if not forloop.last %},{% endif %}
+    {% endfor %}
+};
+
+function validatePhone() {
+    const phoneInput = document.getElementById('business_phone');
+    let phoneValue = phoneInput.value.replace(/\D/g, '');
+    if (phoneValue.length > 10) {
+        phoneValue = phoneValue.slice(0, 10);
+    }
+    phoneInput.value = phoneValue;
+    if (phoneValue.length !== 10) {
+        phoneInput.setCustomValidity('Please enter a valid 10-digit phone number.');
+    } else {
+        phoneInput.setCustomValidity('');
+    }
+}
+
+function showLoader() {
+    const submitButton = document.getElementById('submitBtn');
+    const loader = document.getElementById('loader');
+    if (submitButton) {
+        submitButton.disabled = true;
+    }
+    if (loader) {
+        loader.style.display = 'block';
+    }
+}
+
+function populateCities(stateId, selectedCityId) {
+    const citySelect = document.getElementById('city');
+    const cities = statesCitiesData[stateId] || [];
+    citySelect.innerHTML = '<option value="" disabled>Select City</option>';
+
+    cities.forEach(function (city) {
+        const option = document.createElement('option');
+        option.value = city.id;
+        option.textContent = city.name;
+        if (selectedCityId && String(selectedCityId) === String(city.id)) {
+            option.selected = true;
+        }
+        citySelect.appendChild(option);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const stateSelect = document.getElementById('state');
+    const citySelect = document.getElementById('city');
+    const selectedCity = citySelect.getAttribute('data-selected-city');
+
+    if (stateSelect.value) {
+        populateCities(stateSelect.value, selectedCity);
+    }
+
+    stateSelect.addEventListener('change', function () {
+        populateCities(this.value, null);
+    });
+
+    if (window.tinymce) {
+        tinymce.init({
+            selector: 'textarea[name="aboutus"]',
+            plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+            toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+            convert_urls: false
+        });
+    }
+});
+</script>
+
+{% endblock %}

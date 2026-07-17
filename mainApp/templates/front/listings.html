@@ -1,0 +1,908 @@
+{% extends "front/index.html" %}
+{% load static %}
+
+{% block title %}{{ selected_city.meta_title|default:"spa wali Services" }}{% endblock %}
+
+{% block selected_city.meta_description %}
+<meta name="description" content="{{ selected_city.meta_description|default:"Find the best spa wali services in your city." }}">
+{% endblock %}
+
+{% block selected_city.meta_keyword %}
+<meta name="keywords" content="{{ selected_city.meta_keyword|default:"spa wali, concrete drilling, wall cutting" }}">
+{% endblock %}
+
+{% block seo_content %}
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+<meta name="author" content="Spa Wali India">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0808">
+
+{% if selected_city %}
+<meta name="geo.region" content="IN">
+<meta name="geo.placename" content="{{ selected_city.name }}, {{ selected_state.name }}, India">
+{% else %}
+<meta name="geo.region" content="IN">
+<meta name="geo.placename" content="India">
+{% endif %}
+
+<meta property="og:site_name" content="Spa Wali India">
+<meta property="og:title" content="{{ selected_city.meta_title|default:"spa wali Services" }}">
+<meta property="og:description" content="{{ selected_city.meta_description|default:"Find trusted spa wali professionals." }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'front/assets/app-icons/logo.png' %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="spa wali Services in {{ selected_city.name|default:'India' }}">
+<meta property="og:locale" content="en_IN">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ selected_city.meta_title|default:"spa wali Services" }}">
+<meta name="twitter:description" content="{{ selected_city.meta_description|default:"Find trusted spa wali professionals." }}">
+<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'front/assets/app-icons/logo.png' %}">
+<meta name="twitter:image:alt" content="spa wali Services in {{ selected_city.name|default:'India' }}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="dns-prefetch" href="https://fonts.gstatic.com">
+{% endblock %}
+
+{% block schema_markup %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "{{ request.build_absolute_uri }}#service",
+  "name": "{{ heading|default:'spa wali Services'|escapejs }}",
+  "serviceType": "spa wali Services",
+  "url": "{{ request.build_absolute_uri }}",
+  "description": "{{ selected_city.meta_description|truncatechars:250|default:'Professional spa wali and concrete drilling services.'|escapejs }}",
+  "provider": {
+    "@type": "Organization",
+    "@id": "{{ request.scheme }}://{{ request.get_host }}/#organization",
+    "name": "Spa Wali India",
+    "url": "{{ request.scheme }}://{{ request.get_host }}/"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "{{ selected_city.name|default:'India'|escapejs }}" },
+    { "@type": "State", "name": "{{ selected_state.name|default:'India'|escapejs }}" }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "spa wali Services",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Diamond spa wali"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Concrete Core Drilling"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wall spa wali"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Floor spa wali"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Slab Core Drilling"}}
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "INR",
+    "availability": "https://schema.org/InStock",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "priceCurrency": "INR",
+      "minPrice": "999",
+      "maxPrice": "4999",
+      "unitText": "per hole"
+    }
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ request.scheme }}://{{ request.get_host }}/"}
+    {% if selected_state %}, {"@type": "ListItem", "position": 2, "name": "{{ selected_state.name }}", "item": "{{ request.scheme }}://{{ request.get_host }}/{{ selected_state.slug }}/"}{% endif %}
+    {% if selected_city %}, {"@type": "ListItem", "position": 3, "name": "{{ selected_city.name }}", "item": "{{ request.build_absolute_uri }}"}{% endif %}
+  ]
+}
+</script>
+
+{% if contractors %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "{{ heading|default:'Top spa wali Services'|escapejs }}",
+  "url": "{{ request.build_absolute_uri }}",
+  "numberOfItems": "{{ total_results|default:'0' }}",
+  "itemListElement": [
+    {% for contractor in contractors %}
+    {"@type": "ListItem", "position": {{ forloop.counter }}, "name": "{{ contractor.name|escapejs }}", "url": "{{ request.scheme }}://{{ request.get_host }}{{ contractor.get_absolute_url }}"}{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<style>
+    /* All your existing styles remain unchanged */
+    :root {
+        --cream: #FDF8F4;
+        --cream-dark: #F5EDE4;
+        --warm-white: #FFFAF5;
+        --gold: #C9A96E;
+        --gold-dark: #A8843C;
+        --gold-light: #E0CBA7;
+        --gold-pale: #F7F0E3;
+        --taupe: #8B7E74;
+        --taupe-light: #B8AFA6;
+        --charcoal: #3D3535;
+        --charcoal-light: #5C5454;
+        --white: #FFFFFF;
+        --shadow-soft: 0 10px 30px rgba(61, 53, 53, 0.08);
+        --shadow-medium: 0 14px 42px rgba(61, 53, 53, 0.12);
+        --radius-pill: 100px;
+        --radius-soft: 18px;
+        --radius-card: 24px;
+        --radius-lg: 30px;
+        --transition-smooth: all 0.35s ease;
+        --transition-bounce: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .listing-page {
+        background: linear-gradient(180deg, var(--cream) 0%, #fff 100%);
+        padding: 80px 0 90px;
+    }
+
+    .listing-page .container {
+        max-width: 1240px;
+    }
+
+    .breadcrumb-wrapper {
+        margin-bottom: 28px;
+    }
+
+    .breadcrumb-listing {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        color: var(--taupe);
+        font-size: 0.88rem;
+    }
+
+    .breadcrumb-listing li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .breadcrumb-listing li + li::before {
+        content: '›';
+        color: var(--gold-dark);
+        font-size: 0.95rem;
+    }
+
+    .breadcrumb-listing a {
+        color: var(--charcoal);
+        text-decoration: none;
+        transition: var(--transition-smooth);
+    }
+
+    .breadcrumb-listing a:hover {
+        color: var(--gold-dark);
+    }
+
+    .breadcrumb-listing .current {
+        color: var(--gold-dark);
+        font-weight: 600;
+    }
+
+    .page-header {
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.4rem, 3vw, 3.6rem);
+        color: var(--charcoal);
+        line-height: 1.08;
+        margin-bottom: 14px;
+    }
+
+    .page-header span {
+        color: var(--gold);
+        font-style: italic;
+    }
+
+    .page-header .subtitle {
+        color: var(--taupe);
+        font-size: 1.05rem;
+        line-height: 1.8;
+        max-width: 770px;
+    }
+
+    .listing-layout {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 36px;
+        align-items: start;
+    }
+
+    .filter-sidebar {
+        background: var(--white);
+        border: 1px solid rgba(201, 169, 110, 0.22);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        position: sticky;
+        top: 24px;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .filter-sidebar .sidebar-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .filter-sidebar .sidebar-header i {
+        color: var(--gold);
+        font-size: 1.2rem;
+    }
+
+    .filter-sidebar .sidebar-header h3 {
+        margin: 0;
+        font-size: 0.82rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--charcoal);
+        font-weight: 700;
+    }
+
+    .filter-group {
+        margin-bottom: 24px;
+    }
+
+    .filter-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--taupe);
+    }
+
+    .filter-select,
+    .filter-search {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 18px;
+        border: 1px solid rgba(201, 169, 110, 0.24);
+        background: var(--cream);
+        color: var(--charcoal);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.95rem;
+        transition: var(--transition-smooth);
+        outline: none;
+    }
+
+    .filter-select:hover,
+    .filter-search:hover,
+    .filter-select:focus,
+    .filter-search:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.12);
+    }
+
+    .filter-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c9a96e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        cursor: pointer;
+    }
+
+    .checkbox-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 240px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(201, 169, 110, 0.18);
+        background: var(--cream);
+        color: var(--charcoal);
+        transition: var(--transition-smooth);
+        cursor: pointer;
+        font-size: 0.88rem;
+    }
+
+    .checkbox-item:hover {
+        background: #fff;
+        border-color: var(--gold);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--gold);
+    }
+
+    .rating-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .rating-label .star {
+        color: var(--gold);
+        font-size: 0.78rem;
+        letter-spacing: 1px;
+    }
+
+    .rating-label .star.empty {
+        color: rgba(169, 139, 77, 0.3);
+    }
+
+    .rating-label .tag-text {
+        font-size: 0.75rem;
+        color: var(--taupe);
+        font-weight: 400;
+    }
+
+    .results-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 28px;
+        background: var(--white);
+        border: 1px solid rgba(201, 169, 110, 0.18);
+        border-radius: 24px;
+        margin-bottom: 28px;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .results-count {
+        color: var(--charcoal);
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    .results-count strong {
+        color: var(--gold-dark);
+    }
+
+    .sort-select {
+        min-width: 200px;
+    }
+
+    .active-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 16px 20px;
+        background: var(--white);
+        border: 1px solid rgba(201, 169, 110, 0.18);
+        border-radius: 24px;
+        margin-bottom: 24px;
+        align-items: center;
+    }
+
+    .filter-tag {
+        padding: 10px 16px;
+        background: var(--gold-pale);
+        color: var(--charcoal);
+        border-radius: 999px;
+        font-size: 0.82rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    .filter-tag .remove {
+        font-weight: 700;
+    }
+
+    .clear-all {
+        margin-left: auto;
+        background: transparent;
+        border: none;
+        color: var(--gold-dark);
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 0.82rem;
+    }
+
+    .listings-grid {
+        display: grid;
+        gap: 24px;
+    }
+
+    .listing-card {
+        border: 1px solid rgba(201, 169, 110, 0.18);
+        border-radius: 28px;
+        overflow: hidden;
+        background: var(--white);
+        box-shadow: var(--shadow-soft);
+        transition: var(--transition-bounce);
+    }
+
+    .card-image-wrap {
+        position: relative;
+        min-height: 500px;
+        background: #F7F0E3;
+        overflow: hidden;
+    }
+
+    .card-image-wrap img.card-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.45s ease;
+    }
+
+    .card-image-wrap:hover img.card-image {
+        transform: scale(1.03);
+    }
+
+    .image-badges {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        z-index: 2;
+    }
+
+    .badge-verified,
+    .badge-featured {
+        padding: 6px 12px;
+        border-radius: 999px;
+        color: #1f1b16;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: rgba(201, 169, 110, 0.95);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .badge-featured {
+        background: rgba(233, 184, 108, 0.95);
+    }
+
+    .listing-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        line-height: 1.15;
+    }
+
+    .listing-title a {
+        color: var(--charcoal);
+        text-decoration: none;
+    }
+
+    .listing-title a:hover {
+        color: var(--gold-dark);
+    }
+
+    .listing-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 1rem;
+    }
+
+    .listing-location {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--taupe);
+        font-size: 0.95rem;
+    }
+
+    .service-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 1.25rem;
+    }
+
+    .service-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #fff8eb;
+        color: var(--charcoal);
+        font-size: 0.82rem;
+        letter-spacing: 0.02em;
+        border: 1px solid rgba(201, 169, 110, 0.2);
+    }
+
+    .service-pill-more {
+        background: rgba(201, 169, 110, 0.12);
+        color: var(--gold-dark);
+    }
+
+    .rating-pill,
+    .experience-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(201, 169, 110, 0.2);
+        font-size: 0.9rem;
+        color: var(--charcoal);
+        background: #fff8eb;
+    }
+
+    .rating-pill strong {
+        color: var(--gold-dark);
+    }
+
+    .btn-connect {
+        background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+        color: #fff;
+        border-radius: 999px;
+        padding: 12px 22px;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.82rem;
+        letter-spacing: 0.15em;
+        transition: all 0.25s ease;
+    }
+
+    .btn-connect:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 30px rgba(201, 169, 110, 0.18);
+    }
+
+    .listing-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 45px rgba(61, 53, 53, 0.12);
+    }
+
+    @media (max-width: 768px) {
+        .card-image-wrap {
+            min-height: 220px;
+        }
+
+        .listing-title {
+            font-size: 1.2rem;
+        }
+    }
+
+    .listing-card .card-body {
+        padding: 24px;
+    }
+
+    .listing-card h3 {
+        margin-bottom: 8px;
+        font-size: 1.25rem;
+    }
+
+    .listing-card p,
+    .listing-card .fs-sm {
+        color: var(--taupe);
+    }
+
+    .listing-card .btn-outline-dark {
+        border-color: rgba(61, 53, 53, 0.12);
+        color: var(--charcoal);
+    }
+
+    .listing-card .btn-outline-dark:hover {
+        background: var(--gold-pale);
+        color: var(--gold-dark);
+        border-color: var(--gold);
+    }
+
+    .content-section {
+        margin-top: 42px;
+        padding: 40px;
+        background: var(--white);
+        border-radius: 28px;
+        border: 1px solid rgba(201, 169, 110, 0.18);
+        box-shadow: var(--shadow-soft);
+        color: var(--charcoal);
+    }
+
+    .content-section h2,
+    .content-section h3 {
+        color: var(--charcoal);
+    }
+
+    .content-section a {
+        color: var(--gold-dark);
+    }
+
+    .nearby-section {
+        margin-top: 34px;
+        padding: 32px 34px;
+        background: var(--cream);
+        border-radius: 24px;
+        border: 1px solid rgba(201, 169, 110, 0.18);
+    }
+
+    .nearby-section h2 {
+        font-size: 1.25rem;
+        color: var(--charcoal);
+        margin-bottom: 18px;
+    }
+
+    .nearby-link {
+        padding: 10px 18px;
+        background: var(--white);
+        border: 1px solid rgba(201, 169, 110, 0.18);
+        border-radius: 999px;
+        color: var(--charcoal);
+        text-decoration: none;
+        transition: var(--transition-smooth);
+        font-size: 0.88rem;
+    }
+
+    .nearby-link:hover {
+        background: var(--gold-pale);
+        border-color: var(--gold-dark);
+        color: var(--gold-dark);
+    }
+
+    .pagination-wrapper {
+        margin-top: 28px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .pagination {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .pagination .page-item {
+        display: inline-block;
+    }
+
+    .pagination .page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(61,61,61,0.06);
+        background: var(--white);
+        color: var(--charcoal);
+        text-decoration: none;
+    }
+
+    .pagination .page-item.active .page-link {
+        background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+        color: #fff;
+        border-color: transparent;
+        font-weight: 700;
+    }
+
+    @media (max-width: 992px) {
+        .listing-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-sidebar {
+            position: static;
+            top: auto;
+            box-shadow: none;
+            border-color: rgba(201, 169, 110, 0.14);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .listing-page {
+            padding: 60px 0 70px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+        }
+
+        .filter-sidebar {
+            padding: 22px;
+        }
+
+        .results-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .sort-select {
+            width: 100%;
+        }
+
+        .content-section,
+        .nearby-section {
+            padding: 24px;
+        }
+    }
+</style>
+
+<div class="listing-page">
+    <div class="container">
+
+        <!-- ===== BREADCRUMB ===== -->
+        <nav class="breadcrumb-wrapper" aria-label="Breadcrumb">
+            <ol class="breadcrumb-listing">
+                <li><a href="/">Home</a></li>
+                {% if selected_state %}
+                <li><a href="/{{ selected_state.slug }}/">{{ selected_state.name }}</a></li>
+                {% endif %}
+                {% if selected_city %}
+                <li class="current">{{ selected_city.name }}</li>
+                {% else %}
+                <li class="current">spa wali Services</li>
+                {% endif %}
+            </ol>
+        </nav>
+
+        <!-- ===== PAGE HEADER ===== -->
+        <div class="page-header">
+            <h1>spa wali Services <span>{% if selected_city %}in {{ selected_city.name }}{% elif selected_state %}in {{ selected_state.name }}{% else %}in India{% endif %}</span></h1>
+            <p class="subtitle">Safe, clean, and affordable spa wali services from verified professionals</p>
+        </div>
+
+        <!-- ===== LAYOUT ===== -->
+        <div class="listing-layout">
+
+            <!-- ===== SIDEBAR ===== -->
+            <aside class="filter-sidebar">
+    <div class="sidebar-header">
+        <i class="bi bi-sliders2"></i>
+        <h3>Refine Search</h3>
+    </div>
+
+    <div class="filter-group">
+        <label><i class="bi bi-building"></i> State</label>
+        <select class="filter-select" id="stateSelect">
+            <option value="" selected disabled>Select state</option>
+            {% for state in states %}
+            <option value="{{ state.slug }}"
+                    data-first-city="{{ state.first_city_slug }}"
+                    {% if selected_state == state %}selected{% endif %}>
+                {{ state.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label><i class="bi bi-geo-alt"></i> City</label>
+        <select class="filter-select" id="citySelect" {% if not selected_state %}disabled{% endif %}>
+            <option value="" selected disabled>Select city</option>
+            {% for item in cities %}
+            <option value="{{ item.slug }}" {% if selected_city == item %}selected{% endif %}>{{ item.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</aside>
+
+            <!-- ===== MAIN CONTENT ===== -->
+            <div>
+
+                <div class="results-bar">
+                    <span class="results-count">
+                        Showing <strong id="resultsCount">{{ total_results }}</strong>
+                        spa wali Service{{ total_results|pluralize }}
+                        {% if selected_city %}in <span class="city-name">{{ selected_city.name }}</span>{% endif %}
+                    </span>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="Popular" {% if current_sort == 'Popular' %}selected{% endif %}>Most Popular</option>
+                        <option value="Newest" {% if current_sort == 'Newest' %}selected{% endif %}>Newest</option>
+                        <option value="Rating" {% if current_sort == 'Rating' %}selected{% endif %}>Highest Rated</option>
+                    </select>
+                </div>
+
+                <div class="active-filters" id="activeFiltersContainer" style="display:none;">
+                    <span id="activeFilters"></span>
+                    <button class="clear-all" id="clearAllFilters">Clear all</button>
+                </div>
+
+                <div id="loadingIndicator" style="display:none;">
+                    <div class="loading-state">
+                        <div class="loading-spinner"></div>
+                        <p>Finding the best spa wali services...</p>
+                    </div>
+                </div>
+
+                <div id="listingsContainer" class="listings-grid">
+                    {% include 'front/partials/listing_items.html' %}
+                </div>
+
+                <div class="pagination-wrapper" id="paginationContainer">
+                    {% include 'front/partials/pagination.html' %}
+                </div>
+
+                <div class="content-section">
+                    {{ selected_city.description|safe }}
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+    const stateSelect = document.getElementById('stateSelect');
+    const citySelect = document.getElementById('citySelect');
+
+    if (stateSelect) {
+        stateSelect.addEventListener('change', function() {
+            const stateSlug = this.value;
+            if (!stateSlug) return;
+
+            const selectedOption = this.options[this.selectedIndex];
+            const firstCitySlug = selectedOption.dataset.firstCity;
+
+            if (firstCitySlug) {
+                window.location.href = `/${stateSlug}/${firstCitySlug}/`;
+            } else {
+                window.location.href = `/${stateSlug}/`;
+            }
+        });
+    }
+
+    if (citySelect) {
+        citySelect.addEventListener('change', function() {
+            const citySlug = this.value;
+            if (!citySlug) return;
+            const pathParts = window.location.pathname.split('/').filter(Boolean);
+            const currentState = pathParts.length >= 1 ? pathParts[0] : '';
+            if (currentState) {
+                window.location.href = `/${currentState}/${citySlug}/`;
+            } else {
+                window.location.href = `/${citySlug}/`;
+            }
+        });
+    }
+
+    // Sort dropdown (Popular / Newest) still triggers a normal page reload via query param
+    const sortSelect = document.getElementById('sortSelect');
+    if (sortSelect) {
+        sortSelect.addEventListener('change', function() {
+            const params = new URLSearchParams(window.location.search);
+            params.set('sort', this.value);
+            params.set('page', 1);
+            window.location.href = `${window.location.pathname}?${params.toString()}`;
+        });
+    }
+
+    // Pagination links work as normal anchors now (server-rendered), no AJAX needed
+    // If your pagination.html already renders full <a href="...">, you can delete the JS pagination handler entirely.
+});
+</script>
+
+{% endblock %}

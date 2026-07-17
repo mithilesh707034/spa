@@ -1,0 +1,153 @@
+{% extends 'superadmin/index.html' %}
+{% load static %}
+{% block body %}
+<div class="container-fluid">
+    <div class="row mt-3">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card-title mb-0">Business Management</h4>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/admin/add-new-businesss/" class="btn btn-light btn-sm">
+                                <i class="fas fa-plus me-1"></i>Add Business
+                            </a>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Business</th>
+                                    <th>Location</th>
+                                    <th>Contact</th>
+                                    <th>Verification</th>
+                                    <th>Featured</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in page_posts %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            {% if item.image1 %}
+                                            <img src="{{ item.image1 }}" class="rounded-circle me-3" height="40" width="40" alt="Image">
+                                            {% endif %}
+                                            <div>
+                                                <h6 class="mb-0">{{ item.name|truncatechars:30 }}</h6>
+                                                <small class="text-muted">{{ item.address|default:"-"|truncatechars:40 }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-success bg-opacity-10 text-success">
+                                            {{ item.city.name }}<br>
+                                            <small class="text-muted">{{ item.city.state.name }}</small>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <a href="tel:{{ item.phone }}" class="text-primary">
+                                                <i class="fas fa-phone-alt me-1"></i>{{ item.phone }}
+                                            </a>
+                                        </div>
+                                        <small class="text-muted">
+                                            <i class="far fa-clock me-1"></i>{{ item.created_at|date:"Y-m-d H:i" }}
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <div class="dropdown">
+                                            {% if item.verified %}
+                                            <a class="btn btn-sm btn-outline-success dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Done</a>
+                                            {% else %}
+                                            <a class="btn btn-sm btn-outline-warning dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Pending</a>
+                                            {% endif %}
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="/admin/verify-business/{{ item.id }}/True/">Done</a></li>
+                                                <li><a class="dropdown-item" href="/admin/verify-business/{{ item.id }}/False/">Pending</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="dropdown">
+                                            {% if item.featured %}
+                                            <a class="btn btn-sm btn-outline-success dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Yes</a>
+                                            {% else %}
+                                            <a class="btn btn-sm btn-outline-warning dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">No</a>
+                                            {% endif %}
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="/admin/featured-business/{{ item.id }}/True/">Yes</a></li>
+                                                <li><a class="dropdown-item" href="/admin/featured-business/{{ item.id }}/False/">No</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <a href="/admin/update-business/{{ item.id }}/" class="btn btn-sm btn-outline-primary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button onclick="confirmDelete('{{ item.id }}')" class="btn btn-sm btn-outline-danger" title="Delete">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                            <a href="/{{item.city.state.slug}}/{{item.city.slug}}/{{ item.name|slugify }}-{{ item.id }}" target="_blank" class="btn btn-sm btn-outline-info" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="/admin/add-subscriber/{{ item.id }}/" class="btn btn-sm btn-outline-success" title="Subscriber">
+                                                <i class="fas fa-user-plus"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item {% if not page_posts.has_previous %}disabled{% endif %}">
+                                <a class="page-link" href="{% if page_posts.has_previous %}?page={{ page_posts.previous_page_number }}{% endif %}" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            {% for page_num in page_range %}
+                            <li class="page-item {% if page_posts.number == page_num %}active{% endif %}">
+                                <a class="page-link" href="?page={{ page_num }}">{{ page_num }}</a>
+                            </li>
+                            {% endfor %}
+                            <li class="page-item {% if not page_posts.has_next %}disabled{% endif %}">
+                                <a class="page-link" href="{% if page_posts.has_next %}?page={{ page_posts.next_page_number }}{% endif %}" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmDelete(id) {
+        Swal.fire({
+            title: 'Delete Business?',
+            text: 'This action cannot be undone.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "/admin/delete-business/" + id + "/";
+            }
+        });
+    }
+</script>
+{% endblock %}

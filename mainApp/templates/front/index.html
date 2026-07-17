@@ -1,0 +1,781 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light" data-pwa="true">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover">
+
+    {% block title %}InfluenceIt | Hire Verified Influencers by Sector & Budget{% endblock %}
+
+    {% block meta_description %}
+    <meta name="description" content="InfluenceIt helps small and medium businesses hire the right influencer for their sector and budget. Filter by niche, compare creators side-by-side, and book with confidence using verified ratings.">
+    {% endblock %}
+
+    {% block meta_keyword %}
+    <meta name="keywords" content="Hire Influencers, Influencer Marketing, Compare Influencers, Small Business Influencer Marketing, InfluenceIt, Influencer by Sector, Sports Influencers, Education Influencers, Fashion Influencers India, Budget Influencer Marketing, Verified Influencer Ratings">
+    {% endblock %}
+
+    {% block seo_content %}
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta name="author" content="InfluenceIt">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:site_name" content="InfluenceIt">
+    <meta property="og:title" content="InfluenceIt | Hire the Right Influencer for Your Sector & Budget">
+    <meta property="og:description" content="Filter creators by sector and budget, compare them side-by-side, and book with verified ratings from real brands.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'front/assets/app-icons/logo.png' %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="InfluenceIt | Hire Verified Influencers">
+    <meta name="twitter:description" content="Filter by sector and budget, compare creators side-by-side, book with confidence.">
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'front/assets/app-icons/logo.png' %}">
+    <meta name="theme-color" content="#0B0A14">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    {% endblock %}
+
+    {% block schema_markup %}
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "InfluenceIt",
+            "alternateName": "India's Influencer Marketing Marketplace",
+            "url": "{{ request.scheme }}://{{ request.get_host }}",
+            "logo": { "@type": "ImageObject", "url": "{{ request.scheme }}://{{ request.get_host }}{% static 'front/assets/app-icons/logo.png' %}" },
+            "description": "InfluenceIt connects small and medium businesses with verified content creators across India, filterable by sector and budget.",
+            "foundingDate": "2023",
+            "areaServed": { "@type": "Country", "name": "India" },
+            "sameAs": ["https://www.facebook.com/influenceit", "https://www.instagram.com/influenceit", "https://www.youtube.com/@influenceit"],
+            "contactPoint": { "@type": "ContactPoint", "telephone": "+91-7009679903", "contactType": "customer support", "areaServed": "IN", "availableLanguage": ["English", "Hindi"] }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "InfluenceIt",
+            "url": "{{ request.scheme }}://{{ request.get_host }}",
+            "potentialAction": { "@type": "SearchAction", "target": { "@type": "EntryPoint", "urlTemplate": "{{ request.scheme }}://{{ request.get_host }}/search-results?search={search_term_string}" }, "query-input": "required name=search_term_string" }
+        }
+    </script>
+    <script type="application/ld+json">
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ request.scheme }}://{{ request.get_host }}" }] }
+    </script>
+    {% endblock %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --ink: #0B0A14; --ink-soft: #17152A; --paper: #F7F7FB; --paper-dim: #EFEEF6; --surface: #FFFFFF;
+            --violet: #5B4FE8; --violet-dark: #4038B8; --violet-pale: #EEECFD;
+            --coral: #FF3B72; --coral-dark: #D62058; --coral-pale: #FFE9EF;
+            --lime: #C8FF4D; --lime-dark: #4E6B0C;
+            --gold: #F5A524; --gold-dark: #8A5A05; --gold-pale: #FFF3DE;
+            --slate: #5B5A6E; --slate-light: #8B899E;
+            --line: rgba(11, 10, 20, 0.09); --line-strong: rgba(11, 10, 20, 0.16);
+            --radius-sm: 12px; --radius-md: 18px; --radius-lg: 24px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+        .section-padding { padding: 96px 0; }
+        .section-padding-sm { padding: 64px 0; }
+        .display { font-family: 'Space Grotesk', sans-serif; }
+        button { font-family: 'Inter', sans-serif; }
+
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--violet-dark); margin-bottom: 14px; }
+        .eyebrow::before { content: ''; width: 16px; height: 2px; background: var(--coral); border-radius: 2px; }
+        .section-header { max-width: 620px; margin-bottom: 40px; }
+        .section-header h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.3rem; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 12px; color: var(--ink); }
+        .section-header p { color: var(--slate); font-size: 1rem; line-height: 1.7; }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary { background: var(--ink); color: #fff; border: none; padding: 15px 30px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem; transition: transform 0.25s var(--ease), background 0.25s var(--ease); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer; }
+        .btn-primary:hover { background: var(--violet-dark); transform: translateY(-2px); color: #fff; }
+        .btn-accent { background: var(--coral); color: #fff; border: none; padding: 15px 30px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem; transition: transform 0.25s var(--ease), background 0.25s var(--ease); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer; }
+        .btn-accent:hover { background: var(--coral-dark); transform: translateY(-2px); color: #fff; }
+        .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--line-strong); padding: 14px 28px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem; transition: all 0.25s var(--ease); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+        .btn-outline:hover { border-color: var(--ink); background: var(--paper-dim); }
+        .btn-outline-light { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.28); padding: 14px 28px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem; transition: all 0.25s var(--ease); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+        .btn-outline-light:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+        .btn-text { color: var(--ink); font-weight: 600; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.25s ease; border-bottom: 2px solid var(--lime); padding-bottom: 2px; }
+        .btn-text:hover { gap: 12px; color: var(--ink); }
+        .btn-small { padding: 9px 16px; font-size: 0.8rem; border-radius: 9px; }
+
+        /* ===== NAVBAR ===== */
+        .navbar { background: rgba(247, 247, 251, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); padding: 14px 0; position: sticky; top: 0; z-index: 1000; transition: background 0.3s var(--ease); }
+        .navbar.scrolled { background: rgba(247, 247, 251, 0.97); }
+        .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.4rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; letter-spacing: -0.3px; }
+        .logo span { background: var(--ink); color: var(--lime); padding: 1px 8px 3px; border-radius: 6px; margin-left: 2px; }
+        .logo img { height: 38px; width: auto; }
+        .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--slate); font-weight: 500; font-size: 0.88rem; transition: all 0.2s ease; padding: 8px 14px; border-radius: 100px; }
+        .nav-links a:hover { color: var(--ink); background: var(--paper-dim); }
+        .nav-links a.active { color: var(--ink); background: var(--paper-dim); font-weight: 600; }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--ink); cursor: pointer; padding: 6px; }
+        @media (max-width: 992px) {
+            .nav-links { display: none; } .mobile-toggle { display: block; }
+            .nav-links.open { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px 0 12px; width: 100%; border-top: 1px solid var(--line); margin-top: 14px; }
+            .navbar .container { flex-wrap: wrap; } .nav-actions .btn-primary { display: none; }
+        }
+
+        /* ===== HERO ===== */
+        .hero { padding: 68px 0 40px; position: relative; overflow: hidden; }
+        .hero .container { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+        .hero-content .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); color: var(--ink); padding: 7px 16px 7px 8px; border-radius: 100px; font-size: 0.75rem; font-weight: 600; margin-bottom: 22px; border: 1px solid var(--line); }
+        .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); border: 1px solid var(--lime-dark); flex-shrink: 0; }
+        .hero-content h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 3.1rem; line-height: 1.1; color: var(--ink); margin-bottom: 18px; letter-spacing: -1.1px; }
+        .hero-content h1 .hl { background: var(--lime); padding: 2px 10px; border-radius: 8px; display: inline-block; }
+        .hero-content p { color: var(--slate); font-size: 1.05rem; line-height: 1.75; max-width: 94%; margin-bottom: 28px; }
+        .hero-content .sub-note { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--slate); }
+        .hero-content .sub-note i { color: var(--violet-dark); }
+
+        .hero-bento { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, auto); gap: 14px; }
+        .bento-tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 22px; }
+        .bento-tile.wide { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .bento-tile .num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2rem; letter-spacing: -1px; line-height: 1; }
+        .bento-tile .lbl { font-size: 0.78rem; color: var(--slate); margin-top: 8px; }
+        .bento-tile.dark { background: var(--ink); color: #fff; }
+        .bento-tile.dark .lbl { color: rgba(255,255,255,0.55); }
+        .bento-tile.accent { background: var(--violet-pale); }
+        .bento-tile.accent .num { color: var(--violet-dark); }
+        .platform-row { display: flex; gap: 10px; }
+        .platform-row .pchip { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: #fff; }
+        .pchip.ig { background: linear-gradient(135deg, #f9ce34, #ee2a7b 55%, #6228d7); }
+        .pchip.yt { background: #FF0000; }
+        .pchip.tt { background: #000; }
+
+        @media (max-width: 992px) {
+            .hero .container { grid-template-columns: 1fr; } .hero-content h1 { font-size: 2.4rem; } .hero-content p { max-width: 100%; }
+        }
+        @media (max-width: 480px) { .hero-content h1 { font-size: 1.95rem; } .hero { padding: 40px 0 24px; } .hero-bento { grid-template-columns: 1fr 1fr; } }
+
+        /* ===== TRUST BAR ===== */
+        .trust-bar { padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .trust-bar .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .trust-item { display: flex; align-items: center; gap: 14px; padding: 10px; }
+        .trust-item .icon { width: 42px; height: 42px; background: var(--paper-dim); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--ink); flex-shrink: 0; }
+        .trust-item h4 { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 600; margin-bottom: 1px; color: var(--ink); }
+        .trust-item p { font-size: 0.76rem; color: var(--slate-light); margin: 0; }
+        @media (max-width: 768px) { .trust-bar .container { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 480px) { .trust-bar .container { grid-template-columns: 1fr; } }
+
+        /* ===== SECTOR GRID ===== */
+        .sector-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+        .sector-card {
+            background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px 16px;
+            text-align: center; cursor: pointer; transition: all 0.25s var(--ease); text-decoration: none; color: inherit;
+        }
+        .sector-card:hover, .sector-card.active { border-color: var(--ink); transform: translateY(-3px); }
+        .sector-card.active { background: var(--ink); color: #fff; }
+        .sector-card .icon { width: 46px; height: 46px; margin: 0 auto 12px; border-radius: 12px; background: var(--paper-dim); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--violet-dark); transition: all 0.2s ease; }
+        .sector-card.active .icon { background: rgba(255,255,255,0.12); color: var(--lime); }
+        .sector-card h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 3px; }
+        .sector-card .count { font-size: 0.72rem; color: var(--slate-light); }
+        .sector-card.active .count { color: rgba(255,255,255,0.5); }
+        @media (max-width: 992px) { .sector-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 640px) { .sector-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 420px) { .sector-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 28px; }
+        .filter-group { display: flex; align-items: center; gap: 8px; }
+        .filter-group label { font-size: 0.78rem; font-weight: 600; color: var(--slate); white-space: nowrap; }
+        .filter-select { border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 12px; font-size: 0.84rem; background: var(--paper); color: var(--ink); font-family: 'Inter', sans-serif; cursor: pointer; }
+        .filter-chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        .filter-chip { border: 1px solid var(--line-strong); background: var(--paper); color: var(--slate); font-size: 0.78rem; font-weight: 600; padding: 7px 14px; border-radius: 100px; cursor: pointer; transition: all 0.2s ease; }
+        .filter-chip:hover { border-color: var(--ink); color: var(--ink); }
+        .filter-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+        .filter-spacer { flex: 1; }
+        .result-count { font-size: 0.82rem; color: var(--slate-light); font-weight: 500; }
+        @media (max-width: 768px) { .filter-bar { flex-direction: column; align-items: stretch; } .filter-group { flex-wrap: wrap; } }
+
+        /* ===== CREATOR GRID ===== */
+        .creator-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .creator-card { background: var(--surface); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); position: relative; }
+        .creator-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(11,10,20,0.1); }
+        .creator-card.selected { outline: 2px solid var(--violet); outline-offset: -2px; }
+        .creator-card .img-wrap { height: 170px; background: var(--paper-dim); position: relative; overflow: hidden; }
+        .creator-card .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .creator-card:hover .img-wrap img { transform: scale(1.05); }
+        .compare-check {
+            position: absolute; top: 10px; left: 10px; z-index: 3; width: 26px; height: 26px; border-radius: 8px;
+            background: rgba(255,255,255,0.92); border: 1.5px solid var(--line-strong); display: flex; align-items: center;
+            justify-content: center; cursor: pointer; font-size: 0.85rem; color: transparent; transition: all 0.15s ease;
+        }
+        .compare-check.checked { background: var(--violet); border-color: var(--violet); color: #fff; }
+        .creator-card .platform-badge { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; color: #fff; }
+        .creator-card .verified-badge {
+            position: absolute; bottom: 10px; left: 10px; background: rgba(11,10,20,0.85); color: var(--lime);
+            font-size: 0.68rem; font-weight: 700; padding: 4px 9px; border-radius: 100px; display: flex; align-items: center; gap: 4px;
+        }
+        .creator-card .body { padding: 16px 17px 18px; }
+        .creator-card .body h3 { font-family: 'Space Grotesk', sans-serif; font-size: 0.98rem; font-weight: 600; margin-bottom: 3px; }
+        .creator-card .body .sector-tag { font-size: 0.74rem; color: var(--violet-dark); font-weight: 600; margin-bottom: 8px; display: block; }
+        .creator-card .stat-row { display: flex; gap: 14px; margin-bottom: 10px; }
+        .creator-card .stat-row .stat { font-size: 0.74rem; color: var(--slate); }
+        .creator-card .stat-row .stat b { display: block; font-size: 0.92rem; color: var(--ink); font-family: 'Space Grotesk', sans-serif; }
+        .creator-card .rating-row { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; color: var(--slate); margin-bottom: 10px; }
+        .creator-card .rating-row .stars { color: var(--gold); letter-spacing: 1px; }
+        .creator-card .brand-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+        .creator-card .brand-tags span { font-size: 0.68rem; background: var(--paper-dim); color: var(--slate); padding: 3px 9px; border-radius: 100px; }
+        .creator-card .footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); }
+        .creator-card .price { font-size: 0.92rem; font-weight: 700; color: var(--ink); font-family: 'Space Grotesk', sans-serif; }
+        .creator-card .price span { font-size: 0.68rem; color: var(--slate-light); font-weight: 500; }
+
+        @media (max-width: 992px) { .creator-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .creator-grid { grid-template-columns: 1fr; } }
+
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--slate-light); }
+        .empty-state i { font-size: 2rem; margin-bottom: 12px; display: block; }
+
+        /* ===== COMPARE STICKY BAR ===== */
+        .compare-bar {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px); z-index: 1200;
+            background: var(--ink); color: #fff; border-radius: 100px; padding: 10px 10px 10px 22px; display: flex;
+            align-items: center; gap: 16px; box-shadow: 0 16px 40px rgba(11,10,20,0.3); transition: transform 0.3s var(--ease); max-width: calc(100% - 40px);
+        }
+        .compare-bar.show { transform: translateX(-50%) translateY(0); }
+        .compare-bar .txt { font-size: 0.86rem; font-weight: 600; white-space: nowrap; }
+        .compare-bar .avatars { display: flex; }
+        .compare-bar .avatars img { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); object-fit: cover; margin-left: -10px; }
+        .compare-bar .avatars img:first-child { margin-left: 0; }
+        .compare-bar button.go { background: var(--lime); color: var(--lime-dark); border: none; padding: 10px 20px; border-radius: 100px; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+        .compare-bar button.clear { background: transparent; border: none; color: rgba(255,255,255,0.5); font-size: 1.1rem; cursor: pointer; padding: 4px 8px; }
+
+        /* ===== COMPARE MODAL ===== */
+        .compare-modal-overlay {
+            position: fixed; inset: 0; background: rgba(11,10,20,0.6); z-index: 2000; display: none;
+            align-items: flex-start; justify-content: center; padding: 40px 20px; overflow-y: auto;
+        }
+        .compare-modal-overlay.show { display: flex; }
+        .compare-modal { background: var(--surface); border-radius: var(--radius-lg); max-width: 1100px; width: 100%; padding: 32px; position: relative; }
+        .compare-modal .close-btn { position: absolute; top: 24px; right: 24px; width: 36px; height: 36px; border-radius: 50%; background: var(--paper-dim); border: none; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .compare-modal h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+        .compare-modal .sub { color: var(--slate); font-size: 0.9rem; margin-bottom: 28px; }
+        .compare-table-wrap { overflow-x: auto; }
+        .compare-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+        .compare-table th, .compare-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+        .compare-table .row-label { font-size: 0.78rem; font-weight: 600; color: var(--slate-light); white-space: nowrap; width: 140px; }
+        .compare-table th { position: sticky; top: 0; background: var(--surface); }
+        .compare-col-head { min-width: 190px; }
+        .compare-col-head .avatar-lg { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; margin-bottom: 10px; }
+        .compare-col-head h4 { font-family: 'Space Grotesk', sans-serif; font-size: 0.98rem; font-weight: 600; margin-bottom: 2px; }
+        .compare-col-head .platform { font-size: 0.76rem; color: var(--slate); }
+        .compare-table td.metric-strong { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; }
+        .compare-table .tag-list span { display: inline-block; font-size: 0.7rem; background: var(--paper-dim); color: var(--slate); padding: 3px 9px; border-radius: 100px; margin: 2px 3px 2px 0; }
+        .compare-table .stars { color: var(--gold); letter-spacing: 1px; }
+        .compare-cta { display: flex; justify-content: flex-end; margin-top: 24px; }
+
+        /* ===== HOW IT WORKS ===== */
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+        .step-card { text-align: left; padding: 36px 30px; background: var(--surface); }
+        .step-card .step-number { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--slate-light); margin-bottom: 20px; display: block; }
+        .step-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+        .step-card p { color: var(--slate); font-size: 0.9rem; line-height: 1.7; margin: 0; }
+        @media (max-width: 768px) { .steps-grid { grid-template-columns: 1fr; } }
+
+        /* ===== TESTIMONIAL / RATING PROOF STRIP ===== */
+        .proof-strip { background: var(--violet-pale); border-radius: var(--radius-lg); padding: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .proof-item { display: flex; gap: 14px; }
+        .proof-item .qmark { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; color: var(--violet); line-height: 1; }
+        .proof-item p { font-size: 0.86rem; color: var(--ink); line-height: 1.6; margin-bottom: 8px; }
+        .proof-item .who { font-size: 0.76rem; color: var(--slate); font-weight: 600; }
+        @media (max-width: 768px) { .proof-strip { grid-template-columns: 1fr; } }
+
+        /* ===== CITIES ===== */
+        .cities-section { background: var(--ink); color: #fff; }
+        .cities-section .section-header h2 { color: #fff; }
+        .cities-section .section-header p { color: rgba(255,255,255,0.55); }
+        .cities-section .eyebrow { color: var(--lime); }
+        .cities-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+        .city-tag { background: rgba(255,255,255,0.06); padding: 11px 22px; border-radius: 100px; text-decoration: none; color: rgba(255,255,255,0.85); font-weight: 500; font-size: 0.86rem; transition: all 0.25s var(--ease); border: 1px solid rgba(255,255,255,0.1); }
+        .city-tag:hover { background: var(--lime); color: var(--lime-dark); border-color: var(--lime); font-weight: 600; }
+
+        /* ===== CTA ===== */
+        .cta-section { background: var(--violet); position: relative; overflow: hidden; padding: 84px 0; }
+        .cta-section .container { position: relative; z-index: 2; text-align: center; }
+        .cta-section h2 { font-family: 'Space Grotesk', sans-serif; color: #fff; font-weight: 700; font-size: 2.4rem; letter-spacing: -0.8px; margin-bottom: 16px; }
+        .cta-section p { color: rgba(255,255,255,0.75); font-size: 1.05rem; max-width: 540px; margin: 0 auto 32px; line-height: 1.75; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .cta-section .btn-accent { background: var(--lime); color: var(--lime-dark); }
+        .cta-section .btn-accent:hover { background: #b8ee36; }
+        @media (max-width: 480px) { .cta-section h2 { font-size: 1.85rem; } }
+
+        /* ===== FOOTER ===== */
+        .footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 64px 0 32px; }
+        .footer .container { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+        .footer-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.4rem; color: #fff; text-decoration: none; display: inline-flex; align-items: center; }
+        .footer-brand span { background: var(--lime); color: var(--lime-dark); padding: 1px 8px 3px; border-radius: 6px; margin-left: 2px; }
+        .footer p.desc { font-size: 0.88rem; line-height: 1.75; margin-top: 16px; max-width: 300px; }
+        .footer h4 { font-family: 'Space Grotesk', sans-serif; color: #fff; font-size: 0.92rem; font-weight: 600; margin-bottom: 18px; }
+        .footer ul { list-style: none; padding: 0; }
+        .footer ul li { margin-bottom: 10px; }
+        .footer ul a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.86rem; transition: color 0.2s ease; }
+        .footer ul a:hover { color: var(--lime); }
+        .footer .social { display: flex; gap: 10px; margin-top: 18px; }
+        .footer .social a { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; transition: background 0.2s ease; }
+        .footer .social a:hover { background: var(--violet); }
+        .footer-bottom { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; margin-top: 28px; text-align: center; font-size: 0.82rem; }
+        @media (max-width: 992px) { .footer .container { grid-template-columns: 1fr 1fr; gap: 32px; } }
+        @media (max-width: 480px) { .footer .container { grid-template-columns: 1fr; } }
+
+        .floating-whatsapp { position: fixed; bottom: 26px; right: 26px; background: #25D366; color: #fff; width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35); z-index: 999; transition: transform 0.25s var(--ease); text-decoration: none; }
+        .floating-whatsapp:hover { transform: scale(1.08); color: #fff; }
+        .fade-up { opacity: 0; transform: translateY(28px); transition: all 0.6s var(--ease); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="/" class="logo">
+            {% if request.user.is_authenticated %}<img src="{% static 'front/assets/app-icons/logo.png' %}" alt="InfluenceIt India">{% else %}Influence<span>It</span>{% endif %}
+        </a>
+        <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="#browse">Browse creators</a></li>
+            <li><a href="/blog/all/">Blog</a></li>
+            <li><a href="/contact-us">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            {% if request.user.is_authenticated %}
+                <a href="{% if request.user.is_superuser %}/admin/dashboard{% else %}/company/dashboard{% endif %}" class="btn-primary" style="padding:10px 20px;font-size:0.82rem;"><i class="bi bi-person"></i> Dashboard</a>
+            {% else %}
+                <a href="/signup/" class="btn-primary" style="padding:10px 20px;font-size:0.82rem;">Get started</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+{%block content%}
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="badge"><span class="dot"></span> 3,500+ creators across 14 sectors</div>
+            <h1>Find the <span class="hl">right</span> influencer for your sector and budget</h1>
+            <p>Whether you're a local gym or a growing D2C brand, filter creators by niche and price, compare them side-by-side, and book the one backed by real reviews from other business owners.</p>
+            <div class="sub-note"><i class="bi bi-check-circle-fill"></i> Campaigns start from ₹2,000 — no minimum spend</div>
+        </div>
+        <div class="hero-bento">
+            <div class="bento-tile dark wide">
+                <div><div class="num">4.9<span style="font-size:1.1rem;">/5</span></div><div class="lbl">Average campaign rating</div></div>
+                <div class="platform-row"><div class="pchip ig"><i class="bi bi-instagram"></i></div><div class="pchip yt"><i class="bi bi-youtube"></i></div><div class="pchip tt"><i class="bi bi-tiktok"></i></div></div>
+            </div>
+            <div class="bento-tile accent"><div class="num">14</div><div class="lbl">Sectors covered</div></div>
+            <div class="bento-tile"><div class="num">₹2K+</div><div class="lbl">Starting campaign price</div></div>
+            <div class="bento-tile wide" style="background: var(--coral-pale);">
+                <div><div class="num" style="color: var(--coral-dark);">48hrs</div><div class="lbl">Average time to first match</div></div>
+                <i class="bi bi-lightning-charge-fill" style="font-size:1.8rem; color: var(--coral-dark);"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<section class="trust-bar">
+    <div class="container">
+        <div class="trust-item"><div class="icon"><i class="bi bi-shield-check"></i></div><div><h4>Verified creators</h4><p>Identity & audience checked</p></div></div>
+        <div class="trust-item"><div class="icon"><i class="bi bi-star-half"></i></div><div><h4>Real brand ratings</h4><p>From actual past bookings</p></div></div>
+        <div class="trust-item"><div class="icon"><i class="bi bi-columns-gap"></i></div><div><h4>Side-by-side compare</h4><p>Up to 4 creators at once</p></div></div>
+        <div class="trust-item"><div class="icon"><i class="bi bi-cash-stack"></i></div><div><h4>Any budget</h4><p>From ₹2K to enterprise deals</p></div></div>
+    </div>
+</section>
+
+<!-- ===== SECTOR GRID ===== -->
+<section class="section-padding" id="sectors">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Browse by sector</span>
+            <h2>What's your business?</h2>
+            <p>Pick your sector to instantly see creators who already speak to that audience.</p>
+        </div>
+        <div class="sector-grid" id="sectorGrid"></div>
+    </div>
+</section>
+
+<!-- ===== BROWSE / FILTER / COMPARE ===== -->
+<section class="section-padding" id="browse" style="padding-top: 0;">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Find your match</span>
+            <h2>Filter, compare, book</h2>
+            <p>Narrow down by sector, platform, and budget. Select up to 4 creators to compare them side-by-side on the metrics that matter.</p>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Sector</label>
+                <select class="filter-select" id="sectorFilter"></select>
+            </div>
+            <div class="filter-group">
+                <label>Platform</label>
+                <div class="filter-chip-row" id="platformFilter">
+                    <button class="filter-chip active" data-platform="all">All</button>
+                    <button class="filter-chip" data-platform="instagram"><i class="bi bi-instagram"></i></button>
+                    <button class="filter-chip" data-platform="youtube"><i class="bi bi-youtube"></i></button>
+                    <button class="filter-chip" data-platform="tiktok"><i class="bi bi-tiktok"></i></button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label>Budget</label>
+                <select class="filter-select" id="budgetFilter">
+                    <option value="all">Any budget</option>
+                    <option value="0-5000">Under ₹5,000</option>
+                    <option value="5000-10000">₹5,000 – ₹10,000</option>
+                    <option value="10000-25000">₹10,000 – ₹25,000</option>
+                    <option value="25000-999999">₹25,000+</option>
+                </select>
+            </div>
+            <div class="filter-spacer"></div>
+            <span class="result-count" id="resultCount"></span>
+        </div>
+
+        <div class="creator-grid" id="creatorGrid"></div>
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <i class="bi bi-search"></i>
+            No creators match these filters yet — try widening your budget or sector.
+        </div>
+    </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section-padding" style="padding-top: 0;">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Simple process</span>
+            <h2>Book a creator in three steps</h2>
+            <p>No back-and-forth DMs, no guesswork on rates — a clear path from brief to published post.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card"><span class="step-number">01</span><h3>Filter by sector & budget</h3><p>Jump straight to creators who already talk to your audience and fit what you can spend.</p></div>
+            <div class="step-card"><span class="step-number">02</span><h3>Compare side-by-side</h3><p>Check followers, engagement, past brands, and ratings across up to 4 profiles at once.</p></div>
+            <div class="step-card"><span class="step-number">03</span><h3>Book & rate</h3><p>Confirm your pick, run the campaign, then leave a rating that helps the next business owner decide.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROOF STRIP ===== -->
+<section class="section-padding-sm">
+    <div class="container">
+        <div class="proof-strip">
+            <div class="proof-item"><span class="qmark">"</span><div><p>Compared 3 fitness creators in one afternoon and picked one within our ₹8K budget. Booking took ten minutes.</p><span class="who">— Owner, local gym chain</span></div></div>
+            <div class="proof-item"><span class="qmark">"</span><div><p>The ratings from other brands made the decision easy. No guessing whether a creator actually delivers.</p><span class="who">— Founder, D2C skincare brand</span></div></div>
+            <div class="proof-item"><span class="qmark">"</span><div><p>We needed an education-sector creator specifically. The sector filter got us there in one click.</p><span class="who">— Marketing lead, ed-tech startup</span></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CITIES ===== -->
+<section class="section-padding-sm cities-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Our presence</span>
+            <h2>Influencers across India</h2>
+            <p>Find creators for local activations and city-specific campaigns, from metro hubs to emerging towns.</p>
+        </div>
+        <div class="cities-grid">
+            {% for item in cities %}
+            <a href="/{{ item.state.slug }}/{{ item.slug }}/" class="city-tag">{{ item.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to find your match?</h2>
+        <p>Pick a sector, set your budget, and start comparing creators built for businesses like yours.</p>
+        <div class="cta-buttons">
+            <a href="#browse" class="btn-accent"><i class="bi bi-columns-gap"></i> Browse & compare</a>
+            <a href="/signup/" class="btn-outline-light"><i class="bi bi-person-plus"></i> Join as a creator</a>
+        </div>
+    </div>
+</section>
+{%endblock%}
+
+<footer class="footer">
+    <div class="container">
+        <div>
+            <a href="/" class="footer-brand">Influence<span>It</span></a>
+            <p class="desc">India's influencer marketplace built for small and medium businesses — filter by sector, compare by metrics, book with confidence.</p>
+            <div class="social">
+                <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+        </div>
+        <div><h4>Company</h4><ul><li><a href="/about-us">Our story</a></li><li><a href="/contact-us">Contact</a></li><li><a href="/blog/all/">Blog</a></li></ul></div>
+        <div><h4>Support</h4><ul><li><a href="/privacy-policy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/signup/">Join as a creator</a></li><li><a href="/contact-us">Talk to sales</a></li></ul></div>
+        <div class="footer-bottom">&copy; 2026 InfluenceIt India. All rights reserved. Built for brands and creators alike.</div>
+    </div>
+</footer>
+
+<a href="https://wa.me/916202005500?text=Hi%2C%20I%27d%20like%20to%20book%20an%20influencer%20for%20a%20campaign." class="floating-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+
+<!-- ===== STICKY COMPARE BAR ===== -->
+<div class="compare-bar" id="compareBar">
+    <div class="avatars" id="compareAvatars"></div>
+    <span class="txt" id="compareTxt">2 selected</span>
+    <button class="go" id="compareGoBtn">Compare now</button>
+    <button class="clear" id="compareClearBtn" aria-label="Clear selection"><i class="bi bi-x-lg"></i></button>
+</div>
+
+<!-- ===== COMPARE MODAL ===== -->
+<div class="compare-modal-overlay" id="compareModalOverlay">
+    <div class="compare-modal">
+        <button class="close-btn" id="compareCloseBtn" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+        <h2>Compare creators</h2>
+        <p class="sub">Side-by-side on the metrics business owners care about most.</p>
+        <div class="compare-table-wrap">
+            <table class="compare-table" id="compareTable"></table>
+        </div>
+        <div class="compare-cta"><a href="/contact-us" class="btn-primary">Talk to a campaign advisor</a></div>
+    </div>
+</div>
+
+<script>
+/* ===================== DEMO DATASET ===================== */
+/* Replace this array with a JSON endpoint / Django context (featured_services) in production —
+   card rendering and compare logic both read from CREATORS, so swapping the source is a one-line change. */
+const SECTORS = [
+    { key: 'sports', label: 'Sports & fitness', icon: 'bi-trophy' },
+    { key: 'education', label: 'Education', icon: 'bi-mortarboard' },
+    { key: 'fashion', label: 'Fashion', icon: 'bi-bag-heart' },
+    { key: 'beauty', label: 'Beauty & skincare', icon: 'bi-flower1' },
+    { key: 'food', label: 'Food & beverage', icon: 'bi-cup-straw' },
+    { key: 'tech', label: 'Tech & gadgets', icon: 'bi-cpu' },
+    { key: 'finance', label: 'Finance', icon: 'bi-piggy-bank' },
+    { key: 'travel', label: 'Travel', icon: 'bi-airplane' },
+    { key: 'homedecor', label: 'Home & decor', icon: 'bi-house-heart' },
+    { key: 'parenting', label: 'Parenting & kids', icon: 'bi-balloon' },
+    { key: 'automotive', label: 'Automotive', icon: 'bi-car-front' },
+    { key: 'gaming', label: 'Gaming', icon: 'bi-controller' },
+    { key: 'pets', label: 'Pets', icon: 'bi-heart' },
+    { key: 'wellness', label: 'Health & wellness', icon: 'bi-activity' },
+];
+
+const CREATORS = [
+    { id: 1, name: 'Rhea Kapoor', sector: 'sports', platform: 'instagram', city: 'Jaipur', img: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=300&fit=crop', followers: 42000, avgViews: 18000, engagement: 6.8, accountAge: 3, price: 4500, rating: 4.8, reviews: 32, verified: true, brands: ['Local gyms', 'Sportswear'] },
+    { id: 2, name: 'Aarav Mehta', sector: 'sports', platform: 'youtube', city: 'Delhi', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=300&fit=crop', followers: 89000, avgViews: 31000, engagement: 5.2, accountAge: 5, price: 12000, rating: 4.6, reviews: 54, verified: true, brands: ['Sports nutrition', 'Fitness apps'] },
+    { id: 3, name: 'Simran Oberoi', sector: 'education', platform: 'instagram', city: 'Pune', img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=300&fit=crop', followers: 27000, avgViews: 9500, engagement: 7.4, accountAge: 2, price: 3200, rating: 4.9, reviews: 21, verified: true, brands: ['Ed-tech', 'Tutoring centers'] },
+    { id: 4, name: 'Kabir Anand', sector: 'education', platform: 'youtube', city: 'Bengaluru', img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=300&fit=crop', followers: 61000, avgViews: 22000, engagement: 6.1, accountAge: 4, price: 9000, rating: 4.7, reviews: 40, verified: true, brands: ['Coaching institutes', 'Book brands'] },
+    { id: 5, name: 'Ananya Sinha', sector: 'fashion', platform: 'instagram', city: 'Mumbai', img: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&h=300&fit=crop', followers: 118000, avgViews: 40000, engagement: 4.9, accountAge: 6, price: 18000, rating: 4.5, reviews: 76, verified: true, brands: ['D2C fashion', 'Jewelry'] },
+    { id: 6, name: 'Vivaan Shah', sector: 'tech', platform: 'youtube', city: 'Hyderabad', img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=300&fit=crop', followers: 74000, avgViews: 26000, engagement: 5.6, accountAge: 4, price: 11000, rating: 4.6, reviews: 48, verified: true, brands: ['Gadget brands', 'SaaS tools'] },
+    { id: 7, name: 'Ishita Rao', sector: 'beauty', platform: 'instagram', city: 'Chennai', img: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=300&fit=crop', followers: 53000, avgViews: 19500, engagement: 6.5, accountAge: 3, price: 6500, rating: 4.8, reviews: 39, verified: true, brands: ['Skincare', 'Cosmetics'] },
+    { id: 8, name: 'Dev Malhotra', sector: 'food', platform: 'instagram', city: 'Ahmedabad', img: 'https://images.unsplash.com/photo-1552058544-f2b08422138a?w=400&h=300&fit=crop', followers: 33000, avgViews: 14000, engagement: 7.1, accountAge: 2, price: 4000, rating: 4.9, reviews: 27, verified: true, brands: ['Local cafes', 'Snack brands'] },
+    { id: 9, name: 'Naina Kulkarni', sector: 'finance', platform: 'youtube', city: 'Pune', img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=300&fit=crop', followers: 45000, avgViews: 16000, engagement: 5.9, accountAge: 3, price: 8500, rating: 4.7, reviews: 30, verified: true, brands: ['Fintech apps', 'Insurance'] },
+    { id: 10, name: 'Aditi Bhatt', sector: 'travel', platform: 'instagram', city: 'Jaipur', img: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=300&fit=crop', followers: 96000, avgViews: 34000, engagement: 5.4, accountAge: 5, price: 15000, rating: 4.6, reviews: 58, verified: true, brands: ['Hotels', 'Travel gear'] },
+    { id: 11, name: 'Reyansh Joshi', sector: 'gaming', platform: 'youtube', city: 'Lucknow', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=300&fit=crop', followers: 132000, avgViews: 51000, engagement: 6.2, accountAge: 4, price: 20000, rating: 4.5, reviews: 62, verified: true, brands: ['Gaming gear', 'Energy drinks'] },
+    { id: 12, name: 'Meher Kaur', sector: 'homedecor', platform: 'instagram', city: 'Chandigarh', img: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&h=300&fit=crop', followers: 24000, avgViews: 8800, engagement: 7.0, accountAge: 2, price: 3000, rating: 4.9, reviews: 18, verified: true, brands: ['Furniture', 'Decor startups'] },
+    { id: 13, name: 'Arjun Nair', sector: 'automotive', platform: 'youtube', city: 'Kochi', img: 'https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?w=400&h=300&fit=crop', followers: 68000, avgViews: 24000, engagement: 5.3, accountAge: 4, price: 10500, rating: 4.6, reviews: 41, verified: true, brands: ['Auto accessories', 'Bike brands'] },
+    { id: 14, name: 'Zara Khan', sector: 'parenting', platform: 'instagram', city: 'Indore', img: 'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=400&h=300&fit=crop', followers: 31000, avgViews: 12500, engagement: 6.9, accountAge: 3, price: 4200, rating: 4.8, reviews: 25, verified: true, brands: ['Baby products', 'Toys'] },
+    { id: 15, name: 'Rohan Verma', sector: 'wellness', platform: 'tiktok', city: 'Jaipur', img: 'https://images.unsplash.com/photo-1500336624523-d727130c3328?w=400&h=300&fit=crop', followers: 58000, avgViews: 21000, engagement: 8.1, accountAge: 2, price: 5500, rating: 4.9, reviews: 33, verified: true, brands: ['Supplements', 'Yoga studios'] },
+    { id: 16, name: 'Priya Desai', sector: 'pets', platform: 'instagram', city: 'Surat', img: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=400&h=300&fit=crop', followers: 19000, avgViews: 7200, engagement: 7.6, accountAge: 2, price: 2800, rating: 4.9, reviews: 15, verified: true, brands: ['Pet food', 'Pet accessories'] },
+];
+
+const PLATFORM_META = {
+    instagram: { icon: 'bi-instagram', bg: 'linear-gradient(135deg, #f9ce34, #ee2a7b 55%, #6228d7)' },
+    youtube: { icon: 'bi-youtube', bg: '#FF0000' },
+    tiktok: { icon: 'bi-tiktok', bg: '#000' },
+};
+
+let state = { sector: 'all', platform: 'all', budget: 'all' };
+let compareSet = [];
+
+function sectorCount(key) { return CREATORS.filter(c => c.sector === key).length; }
+
+function renderSectorGrid() {
+    const grid = document.getElementById('sectorGrid');
+    grid.innerHTML = SECTORS.map(s => `
+        <div class="sector-card ${state.sector === s.key ? 'active' : ''}" data-sector="${s.key}">
+            <div class="icon"><i class="bi ${s.icon}"></i></div>
+            <h4>${s.label}</h4>
+            <div class="count">${sectorCount(s.key)} creators</div>
+        </div>
+    `).join('');
+    grid.querySelectorAll('.sector-card').forEach(el => {
+        el.addEventListener('click', () => {
+            state.sector = state.sector === el.dataset.sector ? 'all' : el.dataset.sector;
+            document.getElementById('sectorFilter').value = state.sector;
+            renderAll();
+            document.getElementById('browse').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+}
+
+function populateSectorFilter() {
+    const sel = document.getElementById('sectorFilter');
+    sel.innerHTML = '<option value="all">All sectors</option>' + SECTORS.map(s => `<option value="${s.key}">${s.label}</option>`).join('');
+    sel.addEventListener('change', () => { state.sector = sel.value; renderAll(); });
+}
+
+function matchesBudget(price, range) {
+    if (range === 'all') return true;
+    const [min, max] = range.split('-').map(Number);
+    return price >= min && price <= max;
+}
+
+function filteredCreators() {
+    return CREATORS.filter(c =>
+        (state.sector === 'all' || c.sector === state.sector) &&
+        (state.platform === 'all' || c.platform === state.platform) &&
+        matchesBudget(c.price, state.budget)
+    );
+}
+
+function starString(rating) {
+    const full = Math.round(rating);
+    return '★'.repeat(full) + '☆'.repeat(5 - full);
+}
+
+function formatFollowers(n) { return n >= 1000 ? (n / 1000).toFixed(0) + 'K' : n; }
+
+function renderCreatorGrid() {
+    const list = filteredCreators();
+    const grid = document.getElementById('creatorGrid');
+    const empty = document.getElementById('emptyState');
+    document.getElementById('resultCount').textContent = list.length + (list.length === 1 ? ' creator found' : ' creators found');
+
+    if (list.length === 0) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+
+    grid.innerHTML = list.map(c => {
+        const pm = PLATFORM_META[c.platform];
+        const sectorLabel = SECTORS.find(s => s.key === c.sector)?.label || c.sector;
+        const isChecked = compareSet.includes(c.id);
+        return `
+        <div class="creator-card ${isChecked ? 'selected' : ''}" data-id="${c.id}">
+            <div class="img-wrap">
+                <div class="compare-check ${isChecked ? 'checked' : ''}" data-compare="${c.id}"><i class="bi bi-check-lg"></i></div>
+                <span class="platform-badge" style="background:${pm.bg};"><i class="bi ${pm.icon}"></i></span>
+                <img src="${c.img}" alt="${c.name}" loading="lazy">
+                <span class="verified-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
+            </div>
+            <div class="body">
+                <h3>${c.name}</h3>
+                <span class="sector-tag">${sectorLabel} · ${c.city}</span>
+                <div class="stat-row">
+                    <div class="stat"><b>${formatFollowers(c.followers)}</b>followers</div>
+                    <div class="stat"><b>${formatFollowers(c.avgViews)}</b>avg views</div>
+                    <div class="stat"><b>${c.engagement}%</b>engagement</div>
+                </div>
+                <div class="rating-row"><span class="stars">${starString(c.rating)}</span> ${c.rating} (${c.reviews} reviews)</div>
+                <div class="brand-tags">${c.brands.map(b => `<span>${b}</span>`).join('')}</div>
+                <div class="footer">
+                    <div class="price">₹${c.price.toLocaleString('en-IN')} <span>/ post</span></div>
+                    <a href="#" class="btn-outline btn-small">View profile</a>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+
+    grid.querySelectorAll('.compare-check').forEach(el => {
+        el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggleCompare(Number(el.dataset.compare)); });
+    });
+}
+
+function toggleCompare(id) {
+    const idx = compareSet.indexOf(id);
+    if (idx > -1) { compareSet.splice(idx, 1); }
+    else {
+        if (compareSet.length >= 4) { alert('You can compare up to 4 creators at a time. Remove one to add another.'); return; }
+        compareSet.push(id);
+    }
+    renderCreatorGrid();
+    renderCompareBar();
+}
+
+function renderCompareBar() {
+    const bar = document.getElementById('compareBar');
+    if (compareSet.length < 2) { bar.classList.remove('show'); return; }
+    bar.classList.add('show');
+    const creators = CREATORS.filter(c => compareSet.includes(c.id));
+    document.getElementById('compareAvatars').innerHTML = creators.map(c => `<img src="${c.img}" alt="${c.name}">`).join('');
+    document.getElementById('compareTxt').textContent = compareSet.length + ' selected';
+}
+
+function openCompareModal() {
+    const creators = CREATORS.filter(c => compareSet.includes(c.id));
+    if (creators.length < 2) return;
+    const table = document.getElementById('compareTable');
+
+    const headRow = `<tr><th class="row-label"></th>${creators.map(c => {
+        const pm = PLATFORM_META[c.platform];
+        return `<th class="compare-col-head">
+            <img class="avatar-lg" src="${c.img}" alt="${c.name}">
+            <h4>${c.name}</h4>
+            <span class="platform"><i class="bi ${pm.icon}"></i> ${c.platform.charAt(0).toUpperCase() + c.platform.slice(1)} · ${c.city}</span>
+        </th>`;
+    }).join('')}</tr>`;
+
+    const rows = [
+        { label: 'Followers', render: c => `<td class="metric-strong">${formatFollowers(c.followers)}</td>` },
+        { label: 'Avg. views / post', render: c => `<td class="metric-strong">${formatFollowers(c.avgViews)}</td>` },
+        { label: 'Engagement rate', render: c => `<td class="metric-strong">${c.engagement}%</td>` },
+        { label: 'Account age', render: c => `<td>${c.accountAge} years</td>` },
+        { label: 'Price per post', render: c => `<td class="metric-strong">₹${c.price.toLocaleString('en-IN')}</td>` },
+        { label: 'Rating', render: c => `<td><span class="stars">${starString(c.rating)}</span> ${c.rating} (${c.reviews})</td>` },
+        { label: 'Past brands', render: c => `<td class="tag-list">${c.brands.map(b => `<span>${b}</span>`).join('')}</td>` },
+        { label: 'Verified', render: c => `<td>${c.verified ? '<i class="bi bi-patch-check-fill" style="color:var(--violet);"></i> Yes' : 'No'}</td>` },
+    ];
+
+    const bodyRows = rows.map(r => `<tr><td class="row-label">${r.label}</td>${creators.map(c => r.render(c)).join('')}</tr>`).join('');
+
+    table.innerHTML = `<thead>${headRow}</thead><tbody>${bodyRows}</tbody>`;
+    document.getElementById('compareModalOverlay').classList.add('show');
+}
+
+function closeCompareModal() { document.getElementById('compareModalOverlay').classList.remove('show'); }
+
+function renderAll() { renderSectorGrid(); renderCreatorGrid(); renderCompareBar(); }
+
+document.addEventListener('DOMContentLoaded', function() {
+    populateSectorFilter();
+    renderAll();
+
+    document.getElementById('platformFilter').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-chip');
+        if (!btn) return;
+        state.platform = btn.dataset.platform;
+        document.querySelectorAll('#platformFilter .filter-chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderCreatorGrid();
+    });
+
+    document.getElementById('budgetFilter').addEventListener('change', (e) => { state.budget = e.target.value; renderCreatorGrid(); });
+    document.getElementById('compareGoBtn').addEventListener('click', openCompareModal);
+    document.getElementById('compareClearBtn').addEventListener('click', () => { compareSet = []; renderCreatorGrid(); renderCompareBar(); });
+    document.getElementById('compareCloseBtn').addEventListener('click', closeCompareModal);
+    document.getElementById('compareModalOverlay').addEventListener('click', (e) => { if (e.target.id === 'compareModalOverlay') closeCompareModal(); });
+
+    document.addEventListener('scroll', function() {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 20) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,357 @@
+{% extends "front/index.html" %}
+{% load static %}
+{% block title %} 
+Exclusive Companions Blog | Lifestyle, Etiquette & Luxury Travel
+{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="Discover expert insights on modern etiquette, luxury travel, companionship, and refined living. Your guide to a sophisticated lifestyle.">
+{% endblock %}
+
+{% block meta_keyword %}
+<meta name="keywords" content="core cutting, concrete cutting, contractor tips, construction blog, core cutting techniques, contractor services">
+{% endblock %}
+
+{% block content %}
+<style>
+  .blog-page {
+    background: #fffaf3;
+    color: #241a12;
+    padding-top: 2rem;
+  }
+  .blog-page .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+  .blog-page h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: #241a12;
+    letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.12);
+    padding-bottom: 1rem;
+  }
+  .blog-page .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  /* Ensure nav lists have no bullets and align correctly */
+  .blog-page .filter-bar .nav {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .blog-page .filter-bar .nav .nav-item { list-style: none; }
+  .blog-page .nav-pills .nav-link {
+    background: transparent;
+    color: #7a6e5e;
+    border-radius: 999px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: 0.5px solid transparent;
+  }
+  .blog-page .nav-pills .nav-link:hover {
+    color: #f0e6d8;
+    background: rgba(184, 148, 74, 0.08);
+  }
+  .blog-page .nav-pills .nav-link.active {
+    background: #C9A96E;
+    color: #0b0705;
+    border-color: #C9A96E;
+  }
+  .blog-page .sort-select {
+    position: relative;
+    width: 140px;
+  }
+  .blog-page .sort-select select {
+    background: transparent;
+    color: #b8aa9a;
+    border: 0.5px solid rgba(184, 148, 74, 0.2);
+    border-radius: 999px;
+    padding: 0.4rem 1rem 0.4rem 2rem;
+    font-size: 0.85rem;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .blog-page .sort-select select:focus {
+    border-color: #b8944a;
+  }
+  .blog-page .sort-select i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7a6e5e;
+    font-size: 0.9rem;
+    pointer-events: none;
+  }
+
+  /* Blog card */
+  .blog-card {
+    background: transparent;
+    transition: transform 0.25s ease;
+    margin-bottom: 2rem;
+    box-shadow: 0 6px 18px rgba(36,26,18,0.04);
+    border-radius: 12px;
+    padding: 12px;
+    background: linear-gradient(180deg, #fffaf3 0%, #fff7ef 100%);
+  }
+  .blog-card:hover {
+    transform: translateY(-4px);
+  }
+  .blog-card .image-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f6efe3;
+    position: relative;
+    aspect-ratio: 416 / 300;
+  }
+  .blog-card .image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .blog-card:hover .image-wrap img {
+    transform: scale(1.04);
+  }
+  .blog-card .category-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #b8944a;
+    background: rgba(184, 148, 74, 0.08);
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    border: 0.5px solid rgba(184, 148, 74, 0.15);
+    margin-bottom: 0.6rem;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .blog-card .category-tag:hover {
+    background: rgba(184, 148, 74, 0.15);
+    color: #d9b86c;
+  }
+  .blog-card h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0.3rem 0 0.5rem;
+    line-height: 1.3;
+  }
+  .blog-card h3 a {
+    color: #241a12;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .blog-card h3 a:hover {
+    color: #C9A96E;
+  }
+  .blog-card .excerpt {
+    font-size: 0.9rem;
+    color: #b8aa9a;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+  .blog-card .meta {
+    font-size: 0.8rem;
+    color: #7a6e5e;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .blog-card .meta i {
+    color: #b8944a;
+    font-size: 0.8rem;
+  }
+
+  /* Pagination */
+  .blog-page .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+    padding-top: 2.5rem;
+    list-style: none;
+  }
+  .blog-page .pagination .page-item .page-link {
+    background: transparent;
+    border: 0.5px solid rgba(201, 169, 110, 0.12);
+    color: #7a6e5e;
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+  }
+  .blog-page .pagination .page-item .page-link:hover {
+    background: rgba(184, 148, 74, 0.08);
+    border-color: #b8944a;
+    color: #f0e6d8;
+  }
+  .blog-page .pagination .page-item.active .page-link {
+    background: #C9A96E;
+    color: #0b0705;
+    border-color: #C9A96E;
+  }
+
+  /* Breadcrumb fixes */
+  nav[aria-label="breadcrumb"] ol.breadcrumb { list-style: none; padding-left: 0; margin: 0 0 18px 0; }
+  nav[aria-label="breadcrumb"] ol.breadcrumb li + li::before { content: '›'; padding: 0 8px; color: #C9A96E; }
+
+  /* Mobile categories modal - we'll keep the existing modal structure, but we can style it later if needed */
+  /* For now, we rely on Bootstrap classes, but we can override */
+  .blog-page .btn-outline-secondary {
+    color: #b8aa9a;
+    border-color: rgba(184, 148, 74, 0.2);
+  }
+  .blog-page .btn-outline-secondary:hover {
+    background: rgba(184, 148, 74, 0.08);
+    color: #f0e6d8;
+    border-color: #b8944a;
+  }
+
+  @media (max-width: 768px) {
+    .blog-page h1 { font-size: 2rem; }
+    .blog-page .filter-bar { flex-direction: column; align-items: stretch; }
+    .blog-page .sort-select { width: 100%; }
+    .blog-page .nav-pills { justify-content: center; flex-wrap: wrap; }
+  }
+
+  @media (min-width: 768px) {
+    /* hide mobile categories button on tablet+ since we show pills */
+    .blog-page .btn.d-md-none { display: none !important; }
+  }
+</style>
+
+<div class="blog-page">
+  <div class="container">
+    <h1>Exclusive Insights</h1>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <ul class="nav nav-pills gap-2 d-none d-md-flex">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/blog/all">All</a>
+        </li>
+        {% for category in blog_categories %}
+        <li class="nav-item">
+          <a class="nav-link" href="/blog/{{ category.slug }}">{{ category.name }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      <button type="button" class="btn btn-outline-secondary d-md-none" data-bs-toggle="modal" data-bs-target="#categoriesModal">
+        <i class="fi-list fs-base ms-n1 me-2"></i> Categories
+      </button>
+      <div class="sort-select">
+        <i class="fi-sort"></i>
+        <select class="form-select" data-select='{"removeItemButton": false}'>
+          <option value="Newest">Newest</option>
+          <option value="Popular">Popular</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 gy-4">
+      {% for item in page_obj %}
+      <div class="col">
+        <article class="blog-card">
+          <a class="image-wrap d-block" href="/blog-details/{{ item.slug }}/">
+            <img src="{{ item.image }}" loading="lazy" alt="{{ item.title }}">
+          </a>
+          <div class="pt-2">
+            <a class="category-tag" href="/blog/{{ item.category.slug }}/">{{ item.category.name }}</a>
+            <h3><a href="/blog-details/{{ item.slug }}/">{{ item.title|truncatewords:12 }}</a></h3>
+            <p class="excerpt">{{ item.meta_description|truncatewords:20 }}…</p>
+            <div class="meta">
+              <i class="fi-calendar"></i>
+              <span>{{ item.created_at|date:"F d, Y" }}</span>
+              <span class="mx-1">•</span>
+              <i class="fi-clock"></i>
+              <span>5 min read</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center" style="padding: 4rem 0; color: #7a6e5e;">
+        <i class="fi-search-empty" style="font-size: 3rem; display: block; margin-bottom: 1rem;"></i>
+        <p>No blog posts available at the moment.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <nav aria-label="Pagination">
+      <ul class="pagination">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+            <i class="fi-chevron-left"></i>
+          </a>
+        </li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+          {% if page_obj.number == num %}
+            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+          {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+            <i class="fi-chevron-right"></i>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Categories Modal (Mobile) - keep Bootstrap modal -->
+<div class="modal fade" id="categoriesModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background: #14100c; border: 0.5px solid rgba(184, 148, 74, 0.15);">
+      <div class="modal-header" style="border-bottom: 0.5px solid rgba(184, 148, 74, 0.1);">
+        <h5 class="modal-title" style="color: #f0e6d8; font-family: 'Cormorant Garamond', serif;">Categories</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(0.8);"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="/blog/all" class="text-decoration-none" style="color: #b8aa9a;">All</a></li>
+          {% for category in blog_categories %}
+          <li class="mb-2"><a href="/blog/{{ category.slug }}/" class="text-decoration-none" style="color: #b8aa9a;">{{ category.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

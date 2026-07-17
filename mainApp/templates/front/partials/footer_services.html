@@ -1,0 +1,8 @@
+{% for item in services %}
+<li class="pt-1">
+  <a class="nav-link hover-effect-underline d-inline text-body fw-normal p-0"
+     href="/{{state|slugify|default:'delhi'}}/{{city|slugify|default:'new-delhi'}}/{{ item.slug }}/">
+    {{ item.name }}
+  </a>
+</li>
+{% endfor %}

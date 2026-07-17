@@ -1,0 +1,17 @@
+{%for item in blogs%}
+    <article class="swiper-slide">
+      <a class="ratio d-flex hover-effect-scale rounded overflow-hidden mb-3 mb-sm-4" href="/blog-details/{{item.slug}}/" style="--fn-aspect-ratio: calc(300 / 416 * 100%)">
+        <img src="{{item.image}}" loading="lazy" class="hover-effect-target" alt="{{item.title}}">
+      </a>
+      <div class="nav pb-1 mb-2">
+        <a class="nav-link text-body-secondary fs-xs text-uppercase p-0" href="#!">Renting advice</a>
+      </div>
+      <h3 class="h5 mb-2">
+        <a class="hover-effect-underline" href="/blog-details/{{item.slug}}/">{{item.title|slice:"76"}}...</a>
+      </h3>
+      <p class="fs-sm">{{item.meta_description|truncatewords:25}}</p>
+      <div class="nav fs-sm gap-3">
+        <span class="text-body-secondary">{{item.created_at|date:"F d, Y"}}</span>
+      </div>
+    </article>
+{%endfor%}

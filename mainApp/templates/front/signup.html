@@ -1,0 +1,705 @@
+{% extends "front/index.html" %}
+{% load static %}
+
+{# ================= SEO TITLE & META ================= #}
+{% block title %}Register as a Premium Spa Service Provider – SpaWali{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="Join SpaWali as a verified Spa service provider. Get direct bookings, premium clientele, and pan-India visibility. Free registration for verified professionals.">
+{% endblock %}
+
+{% block meta_keyword %}
+<meta name="keywords" content="spa service registration, Spa registration, premium spa partner, verified Spa listing, SpaWali registration, adult service provider, luxury spa professional">
+{% endblock %}
+
+{% block seo_content %}
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+<meta name="author" content="SpaWali">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="SpaWali">
+<meta property="og:title" content="Register as a Premium Spa Service Provider – SpaWali">
+<meta property="og:description" content="Join SpaWali's trusted network of premium spa and Spa professionals. Get verified bookings, direct client calls, and 24/7 support. Free registration.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'front/assets/app-icons/logo.png' %}">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SpaWali – Register as a Premium Service Provider">
+<meta name="twitter:description" content="Get direct bookings from premium clients. Join India's most trusted spa and Spa network. Free registration for verified professionals.">
+<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'front/assets/app-icons/logo.png' %}">
+
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+{% endblock %}
+
+{# ================= STRUCTURED DATA ================= #}
+{% block schema_markup %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SpaWali",
+  "alternateName": "Premium Spa Network",
+  "url": "{{ request.build_absolute_uri }}",
+  "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'front/assets/app-icons/logo.png' %}",
+  "sameAs": ["https://www.facebook.com/spawali","https://www.instagram.com/spawali"],
+  "description": "India's leading platform for premium spa and Spa services. Connect with verified professionals for luxury experiences.",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-62020-05500",
+    "contactType": "provider support",
+    "areaServed": "IN",
+    "availableLanguage": ["English","Hindi"]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "url": "{{ request.build_absolute_uri }}",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ request.scheme }}://{{ request.get_host }}/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "Is provider registration really free?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, SpaWali offers 100% free registration for verified spa and Spa professionals. No subscription fees or hidden charges. You only pay a small commission on confirmed bookings."
+    }
+  },{
+    "@type": "Question",
+    "name": "How do I receive client bookings?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Once registered, your profile appears in relevant searches. Clients can view your services, photos, and contact you directly via phone or WhatsApp. You manage your own calendar and pricing."
+    }
+  },{
+    "@type": "Question",
+    "name": "What services can I list?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can list a wide range of services including massage therapy, body spa, aromatherapy, deep tissue, Thai massage, and premium Spa companionship. All services must comply with local laws."
+    }
+  },{
+    "@type": "Question",
+    "name": "Is my personal information secure?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We prioritize your privacy. All personal data is encrypted and never shared without your consent. Only your public profile (name, services, photos) is visible to potential clients."
+    }
+  },{
+    "@type": "Question",
+    "name": "Can I operate in multiple cities?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Absolutely. You can set your service areas to any city in India. Our platform optimizes your visibility for local searches in each location you serve."
+    }
+  }]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "{{ request.scheme }}://{{ request.get_host }}"
+  },{
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Provider Registration",
+    "item": "{{ request.build_absolute_uri }}"
+  }]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION (SpaWali Style) ===== -->
+<section class="hero pattern-dots" style="background: linear-gradient(170deg, #FDF8F4 0%, #F5EDE4 30%, #FDF8F4 70%, #F0F4EC 100%);">
+    <div class="container">
+        <div class="hero-content">
+            <div class="badge">
+                <i class="bi bi-person-plus"></i>
+                Provider Registration
+            </div>
+            <h1>Join SpaWali as a <span>Premium Service Provider</span></h1>
+            <p>Connect with discerning clients looking for luxury spa and Spa experiences. Get verified bookings, direct calls, and grow your business with India's most trusted platform.</p>
+
+            <div class="hero-stats">
+                <div class="stat"><div class="number">3.25+</div><div class="label">Active Providers</div></div>
+                <div class="stat"><div class="number">120+</div><div class="label">Cities Covered</div></div>
+                <div class="stat"><div class="number">50K+</div><div class="label">Happy Clients</div></div>
+            </div>
+        </div>
+        <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&h=450&fit=crop&crop=center" alt="Luxury spa and Spa services" class="hero-image">
+            <div class="hero-floating-card">
+                <div class="icon"><i class="bi bi-check-circle"></i></div>
+                <div class="text">
+                    <strong>Free Registration</strong>
+                    <span>Zero hidden fees</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TRUST BAR (SpaWali Style) ===== -->
+<section class="trust-bar">
+    <div class="container">
+        <div class="trust-item">
+            <div class="icon"><i class="bi bi-file-earmark-check"></i></div>
+            <div><h4>Free to Join</h4><p>No subscription fees</p></div>
+        </div>
+        <div class="trust-item">
+            <div class="icon"><i class="bi bi-telephone"></i></div>
+            <div><h4>Direct Client Calls</h4><p>Bookings come to you</p></div>
+        </div>
+        <div class="trust-item">
+            <div class="icon"><i class="bi bi-geo-alt"></i></div>
+            <div><h4>Pan-India Reach</h4><p>200+ cities covered</p></div>
+        </div>
+        <div class="trust-item">
+            <div class="icon"><i class="bi bi-star"></i></div>
+            <div><h4>Premium Clientele</h4><p>High-quality leads</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== REGISTRATION FORM SECTION (SpaWali Style) ===== -->
+<section class="section-padding how-section">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <!-- Left: Benefits / Info Cards -->
+            <div class="col-lg-5">
+                <div class="section-header" style="text-align: left; margin: 0 0 40px 0; max-width: none;">
+                    <span class="tag">Why Join</span>
+                    <div class="ornament" style="justify-content: flex-start;"><i class="bi bi-building"></i></div>
+                    <h2 style="text-align: left;">Benefits for Spa Professionals</h2>
+                </div>
+
+                <div class="step-card" style="text-align: left; margin-bottom: 24px;">
+                    <div style="display:flex;align-items:flex-start;gap:16px;">
+                        <div style="width:48px;height:48px;background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:1.3rem;flex-shrink:0;margin-top:4px;"><i class="bi bi-person-check"></i></div>
+                        <div>
+                            <h4 style="color:var(--charcoal);margin-bottom:6px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;">Verified Provider Profile</h4>
+                            <p style="color:var(--taupe);font-size:0.9rem;line-height:1.6;margin:0;">We verify every professional to ensure trust and safety for clients. Stand out with a premium badge.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card" style="text-align: left; margin-bottom: 24px;">
+                    <div style="display:flex;align-items:flex-start;gap:16px;">
+                        <div style="width:48px;height:48px;background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:1.3rem;flex-shrink:0;margin-top:4px;"><i class="bi bi-phone"></i></div>
+                        <div>
+                            <h4 style="color:var(--charcoal);margin-bottom:6px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;">Direct Client Communication</h4>
+                            <p style="color:var(--taupe);font-size:0.9rem;line-height:1.6;margin:0;">Clients contact you directly via phone or WhatsApp – no middlemen, no commission on calls.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card" style="text-align: left; margin-bottom: 24px;">
+                    <div style="display:flex;align-items:flex-start;gap:16px;">
+                        <div style="width:48px;height:48px;background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:1.3rem;flex-shrink:0;margin-top:4px;"><i class="bi bi-globe"></i></div>
+                        <div>
+                            <h4 style="color:var(--charcoal);margin-bottom:6px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;">Pan-India Exposure</h4>
+                            <p style="color:var(--taupe);font-size:0.9rem;line-height:1.6;margin:0;">Get discovered by clients across 200+ cities. Our SEO and local pages drive traffic to your profile.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card" style="text-align: left;">
+                    <div style="display:flex;align-items:flex-start;gap:16px;">
+                        <div style="width:48px;height:48px;background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:1.3rem;flex-shrink:0;margin-top:4px;"><i class="bi bi-shield-check"></i></div>
+                        <div>
+                            <h4 style="color:var(--charcoal);margin-bottom:6px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;">Privacy & Security</h4>
+                            <p style="color:var(--taupe);font-size:0.9rem;line-height:1.6;margin:0;">Your personal data is encrypted and never shared. Control what clients see and when you're available.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Registration Form (SpaWali Card Style) -->
+            <div class="col-lg-7">
+                <div style="background:var(--white);border-radius:var(--radius-card);padding:48px;border:1px solid rgba(201, 169, 110, 0.1);box-shadow:var(--shadow-medium);">
+                    <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:600;color:var(--charcoal);margin-bottom:8px;">Start Receiving Bookings</h3>
+                    <p style="color:var(--taupe);margin-bottom:6px;font-size:0.95rem;line-height:1.7;">It takes only 2 minutes to register your premium service.</p>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;">
+                        <span style="background:var(--gold-pale);color:var(--gold-dark);padding:4px 14px;border-radius:var(--radius-soft);font-size:0.8rem;font-weight:600;">Free Registration</span>
+                        <span style="background:rgba(201,169,110,0.08);color:var(--gold-dark);padding:4px 14px;border-radius:var(--radius-soft);font-size:0.8rem;font-weight:600;">Secure</span>
+                    </div>
+
+                    <!-- Step Indicator -->
+                    <div style="display:flex;align-items:center;margin-bottom:28px;">
+                        <div style="display:flex;align-items:center;" id="step1-indicator">
+                            <span style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.85rem;">1</span>
+                            <small style="margin-left:8px;font-weight:600;color:var(--gold-dark);">Provider Details</small>
+                        </div>
+                        <div style="flex:1;height:2px;background:#e5e7eb;margin:0 12px;"></div>
+                        <div style="display:flex;align-items:center;" id="step2-indicator">
+                            <span style="width:32px;height:32px;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.85rem;">2</span>
+                            <small style="margin-left:8px;color:#6b7280;">Create Password</small>
+                        </div>
+                    </div>
+
+                    <!-- Messages -->
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div style="background:var(--gold-pale);color:var(--gold-dark);padding:14px;border-radius:var(--radius-soft);margin-bottom:20px;border-left:4px solid var(--gold-dark);font-size:0.9rem;">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" id="signupForm" novalidate>
+                        {% csrf_token %}
+
+                        <!-- STEP 1 -->
+                        <div id="form-step-1">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                               
+                                <div>
+                                    <label style="font-weight:500;color:var(--charcoal);font-size:0.9rem;display:block;margin-bottom:6px;">State <span style="color:#dc2626;">*</span></label>
+                                    <select id="stateDropdown" name="state" style="width:100%;padding:14px 16px;border:1px solid rgba(201,169,110,0.2);border-radius:var(--radius-soft);background:var(--cream);font-family:'Montserrat',sans-serif;font-size:0.95rem;color:var(--charcoal);outline:none;transition:var(--transition-smooth);" required>
+                                        <option value="" disabled selected>Select state</option>
+                                        {% for state in states %}
+                                        <option value="{{ state.id }}">{{ state.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="font-weight:500;color:var(--charcoal);font-size:0.9rem;display:block;margin-bottom:6px;">City <span style="color:#dc2626;">*</span></label>
+                                    <select id="cityDropdown" name="city" style="width:100%;padding:14px 16px;border:1px solid rgba(201,169,110,0.2);border-radius:var(--radius-soft);background:var(--cream);font-family:'Montserrat',sans-serif;font-size:0.95rem;color:var(--charcoal);outline:none;transition:var(--transition-smooth);" required disabled>
+                                        <option value="" disabled selected>Select state first</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="font-weight:500;color:var(--charcoal);font-size:0.9rem;display:block;margin-bottom:6px;">Provider Name <span style="color:#dc2626;">*</span></label>
+                                    <input type="text" name="name" id="nameInput" style="width:100%;padding:14px 16px;border:1px solid rgba(201,169,110,0.2);border-radius:var(--radius-soft);background:var(--cream);font-family:'Montserrat',sans-serif;font-size:0.95rem;color:var(--charcoal);outline:none;transition:var(--transition-smooth);" placeholder="Your professional name" required>
+                                </div>
+                                <div>
+                                    <label style="font-weight:500;color:var(--charcoal);font-size:0.9rem;display:block;margin-bottom:6px;">Phone Number <span style="color:#dc2626;">*</span></label>
+                                    <input type="tel" name="phone" id="phoneInput" style="width:100%;padding:14px 16px;border:1px solid rgba(201,169,110,0.2);border-radius:var(--radius-soft);background:var(--cream);font-family:'Montserrat',sans-serif;font-size:0.95rem;color:var(--charcoal);outline:none;transition:var(--transition-smooth);" placeholder="10-digit mobile" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" required>
+                                    <small style="color:var(--taupe-light);font-size:0.75rem;display:block;margin-top:4px;">Clients will contact you on this number</small>
+                                </div>
+                            </div>
+                            <button type="button" id="to-step-2" class="btn-primary" style="width:100%;padding:16px 28px;margin-top:24px;">Continue to Create Password →</button>
+                            <p style="color:var(--taupe);font-size:0.8rem;text-align:center;margin-top:10px;">Password will be set in the next step</p>
+                        </div>
+
+                        <!-- STEP 2 -->
+                        <div id="form-step-2" style="display:none;">
+                            <div style="display:grid;grid-template-columns:1fr;gap:16px;">
+                                <div>
+                                    <label style="font-weight:500;color:var(--charcoal);font-size:0.9rem;display:block;margin-bottom:6px;">Create Password <span style="color:#dc2626;">*</span></label>
+                                    <div style="position:relative;">
+                                        <input type="password" name="password" id="passwordField" style="width:100%;padding:14px 16px;border:1px solid rgba(201,169,110,0.2);border-radius:var(--radius-soft);background:var(--cream);font-family:'Montserrat',sans-serif;font-size:0.95rem;color:var(--charcoal);outline:none;transition:var(--transition-smooth);padding-right:48px;" placeholder="Min 8 characters" minlength="8" required>
+                                        <button type="button" onclick="togglePassword()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--taupe);font-size:1.2rem;cursor:pointer;">
+                                            <i class="bi bi-eye" id="toggleIcon"></i>
+                                        </button>
+                                    </div>
+                                    <small style="color:var(--taupe-light);font-size:0.75rem;display:block;margin-top:4px;">Minimum 8 characters with letters &amp; numbers</small>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
+                                    <input type="checkbox" id="termsCheck" style="width:18px;height:18px;accent-color:var(--gold);" required>
+                                    <label for="termsCheck" style="font-size:0.85rem;color:var(--taupe);">I agree to the <a href="#" style="color:var(--gold-dark);text-decoration:none;">Terms &amp; Privacy Policy</a></label>
+                                </div>
+                            </div>
+                            <button type="submit" id="submitBtn" class="btn-primary" style="width:100%;padding:16px 28px;margin-top:20px;">
+                                <span id="btnText"><i class="bi bi-check-circle"></i> Complete Registration &amp; Get Bookings</span>
+                                <span id="btnLoader" style="display:none;"><span style="display:inline-block;width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-right:8px;"></span>Registering...</span>
+                            </button>
+                            <button type="button" id="back-to-step-1" style="width:100%;padding:12px;background:none;border:none;color:var(--taupe);font-size:0.9rem;cursor:pointer;font-family:'Montserrat',sans-serif;margin-top:8px;">← Back to details</button>
+                        </div>
+                    </form>
+
+                  
+                    <div style="display:flex;justify-content:space-between;margin-top:20px;padding-top:20px;border-top:1px solid rgba(201,169,110,0.1);">
+                        <div><i class="bi bi-check-circle" style="color:var(--gold-dark);margin-right:4px;"></i><small style="color:var(--taupe);">Secure Registration</small></div>
+                        <div><i class="bi bi-shield-check" style="color:var(--gold-dark);margin-right:4px;"></i><small style="color:var(--taupe);">Data Protected</small></div>
+                        <div><i class="bi bi-clock" style="color:var(--gold-dark);margin-right:4px;"></i><small style="color:var(--taupe);">24/7 Support</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQ SECTION (SpaWali Style) ===== -->
+<section class="section-padding services-section pattern-dots">
+    <div class="container">
+        <div class="section-header">
+            <span class="tag">Frequently Asked</span>
+            <div class="ornament"><i class="bi bi-question-circle"></i></div>
+            <h2>Quick Answers for Providers</h2>
+            <p>Find answers to the most commonly asked questions about joining SpaWali as a professional.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="step-card" style="text-align: left;">
+                    <h4 style="color:var(--charcoal);margin-bottom:12px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;">Is provider registration really free?</h4>
+                    <p style="color:var(--taupe);font-size:0.9rem;line-height:1.6;margin:0;">Yes, absolutely free. No subscription fees, no hidden charges. You only pay a small commission on confirmed bookings through the platform.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="step-card" style="text-align: left;">
+                    <h4 style="color:var(--charcoal);margin-bottom:12px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;">How do I receive client bookings?</h4>
+                    <p style="color:var(--taupe);font-size:0.9rem;line-height:1.6;margin:0;">Your profile appears in search results. Clients can call or WhatsApp you directly. You manage your own availability and pricing.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="step-card" style="text-align: left;">
+                    <h4 style="color:var(--charcoal);margin-bottom:12px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;">What services can I list?</h4>
+                    <p style="color:var(--taupe);font-size:0.9rem;line-height:1.6;margin:0;">Massage therapy, body spa, aromatherapy, deep tissue, Thai massage, premium Spa companionship, and more – all compliant with local laws.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="step-card" style="text-align: left;">
+                    <h4 style="color:var(--charcoal);margin-bottom:12px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;">Is my personal data safe?</h4>
+                    <p style="color:var(--taupe);font-size:0.9rem;line-height:1.6;margin:0;">We use end-to-end encryption for all data. Only your professional name, services, and contact number are visible to clients.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== COMPARISON TABLE (SpaWali Style) ===== -->
+<section class="section-padding" style="background:var(--cream);">
+    <div class="container">
+        <div class="section-header">
+            <span class="tag">Why Choose Us</span>
+            <div class="ornament"><i class="bi bi-table"></i></div>
+            <h2>Other Platforms vs SpaWali</h2>
+            <p>See how we're different from general classifieds and directories.</p>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius-card);padding:32px;border:1px solid rgba(201,169,110,0.1);box-shadow:var(--shadow-medium);overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-family:'Montserrat',sans-serif;font-size:0.9rem;">
+                <thead>
+                    <tr style="background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);color:white;">
+                        <th style="padding:14px 20px;text-align:left;font-weight:600;">Feature</th>
+                        <th style="padding:14px 20px;text-align:center;font-weight:600;">General Directories</th>
+                        <th style="padding:14px 20px;text-align:center;font-weight:600;">SpaWali</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid rgba(201,169,110,0.1);">
+                        <td style="padding:12px 20px;font-weight:500;color:var(--charcoal);">Industry‑specific focus</td>
+                        <td style="padding:12px 20px;text-align:center;color:#dc2626;">❌ Mixed categories</td>
+                        <td style="padding:12px 20px;text-align:center;color:var(--gold-dark);">✅ Spa &amp; Spa only</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid rgba(201,169,110,0.1);">
+                        <td style="padding:12px 20px;font-weight:500;color:var(--charcoal);">Verified provider profiles</td>
+                        <td style="padding:12px 20px;text-align:center;color:#dc2626;">❌ Not guaranteed</td>
+                        <td style="padding:12px 20px;text-align:center;color:var(--gold-dark);">✅ Manual verification</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid rgba(201,169,110,0.1);">
+                        <td style="padding:12px 20px;font-weight:500;color:var(--charcoal);">Direct client contact</td>
+                        <td style="padding:12px 20px;text-align:center;color:#dc2626;">❌ Often through form</td>
+                        <td style="padding:12px 20px;text-align:center;color:var(--gold-dark);">✅ Phone &amp; WhatsApp</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid rgba(201,169,110,0.1);">
+                        <td style="padding:12px 20px;font-weight:500;color:var(--charcoal);">Local city optimization</td>
+                        <td style="padding:12px 20px;text-align:center;color:#dc2626;">❌ Limited</td>
+                        <td style="padding:12px 20px;text-align:center;color:var(--gold-dark);">✅ Dedicated city pages</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid rgba(201,169,110,0.1);">
+                        <td style="padding:12px 20px;font-weight:500;color:var(--charcoal);">Registration cost</td>
+                        <td style="padding:12px 20px;text-align:center;color:#dc2626;">💰 Usually paid</td>
+                        <td style="padding:12px 20px;text-align:center;color:var(--gold-dark);">✅ Free forever</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:12px 20px;font-weight:500;color:var(--charcoal);">Lead quality</td>
+                        <td style="padding:12px 20px;text-align:center;color:#dc2626;">❌ High spam</td>
+                        <td style="padding:12px 20px;text-align:center;color:var(--gold-dark);">✅ Premium clientele</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS (SpaWali Style) ===== -->
+<section class="section-padding" style="background:var(--white);">
+    <div class="container">
+        <div class="section-header">
+            <span class="tag">Testimonials</span>
+            <div class="ornament"><i class="bi bi-star"></i></div>
+            <h2>What Our Providers Say</h2>
+            <p>Real stories from professionals who joined SpaWali and grew their business.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="step-card" style="text-align:left;padding:28px;">
+                    <div style="color:var(--gold);font-size:1.1rem;margin-bottom:12px;">★★★★★</div>
+                    <p style="color:var(--taupe);font-size:0.9rem;line-height:1.7;margin-bottom:12px;">"I received 12 booking enquiries in the first week. The platform is easy to use and clients are genuinely interested in premium services."</p>
+                    <h6 style="color:var(--charcoal);font-weight:600;margin:0;">Priya Sharma</h6>
+                    <small style="color:var(--taupe-light);">Spa Therapist, Delhi</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card" style="text-align:left;padding:28px;">
+                    <div style="color:var(--gold);font-size:1.1rem;margin-bottom:12px;">★★★★★</div>
+                    <p style="color:var(--taupe);font-size:0.9rem;line-height:1.7;margin-bottom:12px;">"I was hesitant to join online platforms, but SpaWali's verification process made me feel secure. I get calls from high-profile clients regularly."</p>
+                    <h6 style="color:var(--charcoal);font-weight:600;margin:0;">Rahul Verma</h6>
+                    <small style="color:var(--taupe-light);">Spa Companion, Mumbai</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card" style="text-align:left;padding:28px;">
+                    <div style="color:var(--gold);font-size:1.1rem;margin-bottom:12px;">★★★★★</div>
+                    <p style="color:var(--taupe);font-size:0.9rem;line-height:1.7;margin-bottom:12px;">"The free registration and direct contact feature is a game-changer. I've already completed 4 bookings within a month. Highly recommended."</p>
+                    <h6 style="color:var(--charcoal);font-weight:600;margin:0;">Ananya Reddy</h6>
+                    <small style="color:var(--taupe-light);">Massage Specialist, Bangalore</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SEO CONTENT SECTION (SpaWali Style) ===== -->
+<section class="section-padding" style="background:var(--cream);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div style="background:var(--white);border-radius:var(--radius-card);padding:48px;border:1px solid rgba(201,169,110,0.1);box-shadow:var(--shadow-medium);">
+                    <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:600;color:var(--charcoal);margin-bottom:20px;">Why Join SpaWali as a Premium Service Provider?</h2>
+
+                    <p style="color:var(--taupe);font-size:0.95rem;line-height:1.8;margin-bottom:20px;">SpaWali is India's most trusted platform connecting discerning clients with verified spa and Spa professionals. Whether you specialize in therapeutic massages, luxury body spa, or premium companionship, registering with us gives you access to a steady stream of high-quality leads.</p>
+
+                    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);margin-top:32px;margin-bottom:12px;">What We Offer</h3>
+                    <ul style="color:var(--taupe);font-size:0.95rem;line-height:1.8;padding-left:24px;margin-bottom:20px;">
+                        <li><strong style="color:var(--charcoal);">Verified Profile Badge:</strong> Build trust with a verified status.</li>
+                        <li><strong style="color:var(--charcoal);">Direct Client Communication:</strong> Your phone number is displayed for instant calls and WhatsApp messages.</li>
+                        <li><strong style="color:var(--charcoal);">Pan-India Reach:</strong> Get discovered in 200+ cities across India.</li>
+                        <li><strong style="color:var(--charcoal);">Privacy Controls:</strong> You decide what information is public.</li>
+                        <li><strong style="color:var(--charcoal);">24/7 Support:</strong> Our team is always available to assist you.</li>
+                    </ul>
+
+                    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);margin-top:32px;margin-bottom:12px;">Who Can Join?</h3>
+                    <p style="color:var(--taupe);font-size:0.95rem;line-height:1.8;margin-bottom:16px;">We welcome independent professionals, spa owners, and Spa companions who meet our verification standards. You must be at least 21 years old and provide valid identification.</p>
+
+                    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);margin-top:32px;margin-bottom:12px;">How to Get Started</h3>
+                    <ol style="color:var(--taupe);font-size:0.95rem;line-height:1.8;padding-left:24px;margin-bottom:20px;">
+                        <li>Fill out the registration form with your service type, location, and contact details.</li>
+                        <li>Create a secure password.</li>
+                        <li>Complete your profile by adding photos, service descriptions, and availability.</li>
+                        <li>Start receiving client enquiries within 24 hours.</li>
+                    </ol>
+
+                    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);margin-top:32px;margin-bottom:12px;">Local SEO for Providers</h3>
+                    <p style="color:var(--taupe);font-size:0.95rem;line-height:1.8;margin-bottom:16px;">When you register, your profile is optimized for local search terms like "spa in Delhi", "Spa service in Mumbai", "massage near me", etc. This ensures you appear when clients are actively looking for services in your area.</p>
+
+                    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);margin-top:32px;margin-bottom:12px;">Trusted Across India</h3>
+                    <p style="color:var(--taupe);font-size:0.95rem;line-height:1.8;margin-bottom:0;">With thousands of registered providers and thousands of happy clients, SpaWali has become the go‑to platform for premium spa and Spa experiences. Join us today and elevate your professional reach.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== LOCAL SEO CITY LINKS (SpaWali Style) ===== -->
+<section class="section-padding" style="background:var(--white);">
+    <div class="container">
+        <div class="section-header">
+            <span class="tag">Top Cities</span>
+            <div class="ornament"><i class="bi bi-geo-alt"></i></div>
+            <h2>Top Cities for Spa Services</h2>
+            <p>Your profile will automatically appear for relevant city searches across India.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+            <a href="/delhi/new-delhi/" style="padding:12px 28px;background:var(--cream);color:var(--charcoal);border-radius:var(--radius-soft);text-decoration:none;font-weight:500;font-size:0.9rem;border:1px solid rgba(201,169,110,0.15);transition:var(--transition-smooth);">Delhi NCR</a>
+            <a href="/maharashtra/mumbai/" style="padding:12px 28px;background:var(--cream);color:var(--charcoal);border-radius:var(--radius-soft);text-decoration:none;font-weight:500;font-size:0.9rem;border:1px solid rgba(201,169,110,0.15);transition:var(--transition-smooth);">Mumbai</a>
+            <a href="/karnataka/bangalore" style="padding:12px 28px;background:var(--cream);color:var(--charcoal);border-radius:var(--radius-soft);text-decoration:none;font-weight:500;font-size:0.9rem;border:1px solid rgba(201,169,110,0.15);transition:var(--transition-smooth);">Bangalore</a>
+            <a href="/telangana/hyderabad" style="padding:12px 28px;background:var(--cream);color:var(--charcoal);border-radius:var(--radius-soft);text-decoration:none;font-weight:500;font-size:0.9rem;border:1px solid rgba(201,169,110,0.15);transition:var(--transition-smooth);">Hyderabad</a>
+            <a href="/tamil-nadu/chennai" style="padding:12px 28px;background:var(--cream);color:var(--charcoal);border-radius:var(--radius-soft);text-decoration:none;font-weight:500;font-size:0.9rem;border:1px solid rgba(201,169,110,0.15);transition:var(--transition-smooth);">Chennai</a>
+            <a href="/maharashtra/pune" style="padding:12px 28px;background:var(--cream);color:var(--charcoal);border-radius:var(--radius-soft);text-decoration:none;font-weight:500;font-size:0.9rem;border:1px solid rgba(201,169,110,0.15);transition:var(--transition-smooth);">Pune</a>
+            <a href="/gujarat/ahmedabad" style="padding:12px 28px;background:var(--cream);color:var(--charcoal);border-radius:var(--radius-soft);text-decoration:none;font-weight:500;font-size:0.9rem;border:1px solid rgba(201,169,110,0.15);transition:var(--transition-smooth);">Ahmedabad</a>
+            <a href="/west-bengal/kolkata" style="padding:12px 28px;background:var(--cream);color:var(--charcoal);border-radius:var(--radius-soft);text-decoration:none;font-weight:500;font-size:0.9rem;border:1px solid rgba(201,169,110,0.15);transition:var(--transition-smooth);">Kolkata</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA SECTION (SpaWali Style) ===== -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Grow Your Business?</h2>
+        <p>Join thousands of trusted providers already getting direct bookings. Register today – it's free and takes only 2 minutes.</p>
+        <div class="cta-buttons">
+            <a href="#registrationSection" class="btn-primary"><i class="bi bi-pencil-square"></i> Register Now</a>
+            <a href="tel:+916202005500" class="btn-white"><i class="bi bi-telephone"></i> Call Support</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // State-City AJAX
+        const stateDropdown = document.getElementById("stateDropdown");
+        const cityDropdown = document.getElementById("cityDropdown");
+        if (stateDropdown && cityDropdown) {
+            stateDropdown.addEventListener("change", function() {
+                const stateId = this.value;
+                cityDropdown.disabled = true;
+                cityDropdown.innerHTML = '<option value="" disabled selected>Loading cities...</option>';
+                if (stateId) {
+                    fetch(`/get-cities/${stateId}/`)
+                        .then(res => res.json())
+                        .then(data => {
+                            cityDropdown.innerHTML = '<option value="" disabled selected>Select your city</option>';
+                            data.cities.forEach(city => {
+                                const opt = document.createElement('option');
+                                opt.value = city.id;
+                                opt.textContent = city.name;
+                                cityDropdown.appendChild(opt);
+                            });
+                            cityDropdown.disabled = false;
+                        })
+                        .catch(() => cityDropdown.innerHTML = '<option value="" disabled selected>Error loading cities</option>');
+                } else {
+                    cityDropdown.innerHTML = '<option value="" disabled selected>Select state first</option>';
+                }
+            });
+        }
+
+        // Two-step form control
+        const step1 = document.getElementById('form-step-1');
+        const step2 = document.getElementById('form-step-2');
+        const toStep2 = document.getElementById('to-step-2');
+        const backStep1 = document.getElementById('back-to-step-1');
+        const step1Indicator = document.getElementById('step1-indicator');
+        const step2Indicator = document.getElementById('step2-indicator');
+
+        if (toStep2) {
+            toStep2.addEventListener('click', function() {
+                // Validate step1 fields
+                const state = document.getElementById('stateDropdown');
+                const city = document.getElementById('cityDropdown');
+                const name = document.getElementById('nameInput');
+                const phone = document.getElementById('phoneInput');
+                let valid = true;
+                [state, city, name, phone].forEach(el => {
+                    if (!el.value) {
+                        el.style.borderColor = '#dc2626';
+                        valid = false;
+                    } else {
+                        el.style.borderColor = 'rgba(201,169,110,0.2)';
+                    }
+                });
+                if (!valid) return;
+
+                step1.style.display = 'none';
+                step2.style.display = 'block';
+
+                const s1span = step1Indicator.querySelector('span');
+                const s1small = step1Indicator.querySelector('small');
+                s1span.style.background = '#f3f4f6';
+                s1span.style.color = '#6b7280';
+                s1small.style.color = '#6b7280';
+                s1small.style.fontWeight = '400';
+
+                const s2span = step2Indicator.querySelector('span');
+                const s2small = step2Indicator.querySelector('small');
+                s2span.style.background = 'linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%)';
+                s2span.style.color = 'white';
+                s2small.style.color = 'var(--gold-dark)';
+                s2small.style.fontWeight = '600';
+            });
+        }
+
+        if (backStep1) {
+            backStep1.addEventListener('click', function() {
+                step2.style.display = 'none';
+                step1.style.display = 'block';
+
+                const s1span = step1Indicator.querySelector('span');
+                const s1small = step1Indicator.querySelector('small');
+                s1span.style.background = 'linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%)';
+                s1span.style.color = 'white';
+                s1small.style.color = 'var(--gold-dark)';
+                s1small.style.fontWeight = '600';
+
+                const s2span = step2Indicator.querySelector('span');
+                const s2small = step2Indicator.querySelector('small');
+                s2span.style.background = '#f3f4f6';
+                s2span.style.color = '#6b7280';
+                s2small.style.color = '#6b7280';
+                s2small.style.fontWeight = '400';
+            });
+        }
+
+        // Form submission loader
+        const form = document.getElementById('signupForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        if (form && submitBtn) {
+            form.addEventListener('submit', function() {
+                if (!form.checkValidity()) return;
+                submitBtn.disabled = true;
+                btnText.style.display = 'none';
+                btnLoader.style.display = 'inline';
+            });
+        }
+
+        // Password toggle
+        window.togglePassword = function() {
+            const pwd = document.getElementById('passwordField');
+            const icon = document.getElementById('toggleIcon');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                pwd.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        };
+
+        // Bootstrap-style validation
+        const forms = document.querySelectorAll('form');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    });
+
+    // Spin animation keyframes
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`;
+    document.head.appendChild(styleSheet);
+
+    // Smooth scroll for CTA button
+    document.querySelector('.cta-buttons .btn-primary')?.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.getElementById('registrationSection');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+User-agent: *
+Allow: /
+
+# Block admin area (important)
+Disallow: /admin/
+
+# Block unnecessary parameter / duplicate pages (IMPORTANT for crawl budget)
+Disallow: /*?page=
+Disallow: /*?sort=
+Disallow: /*?services=
+
+# Optional: block search/filter duplicates if exist
+Disallow: /search/
+Disallow: /filter/
+
+# Google is allowed everything important
+User-agent: Googlebot
+Allow: /
+
+# AI crawlers (optional - keep open if you want visibility in AI search)
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+# Sitemap (IMPORTANT - cleaned URLs only)
+Sitemap: https://corecuttingindia.com/sitemap.xml
+Sitemap: https://corecuttingindia.com/listing-sitemap.xml
+Sitemap: https://corecuttingindia.com/blog-sitemap.xml

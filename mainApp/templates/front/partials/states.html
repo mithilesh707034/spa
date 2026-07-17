@@ -1,0 +1,12 @@
+{% for state in states %}
+<li class="nav-item">
+
+  <a class="nav-link"
+     onclick="loadCities({{ state.id }}, this)">
+    {{ state.name }}
+  </a>
+
+  <div class="mt-3 cities-container"></div>
+
+</li>
+{% endfor %}

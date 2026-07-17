@@ -1,0 +1,161 @@
+{% extends "front/index.html" %}
+{%load static%}
+{%block content%}
+
+<!-- Page content -->
+<main class="content-wrapper container position-relative d-flex flex-column justify-content-center z-1 py-4 py-lg-5 mt-3 mt-sm-4 mt-lg-0 mt-xl-2">
+  <div class="row justify-content-center">
+    <div class="col-sm-11 col-md-9 col-lg-7 col-xl-6">
+      
+      <!-- Error illustration with improved styling -->
+      <div class="text-center mb-4 mb-md-5">
+        <div class="d-inline-block position-relative">
+          <div class="ratio mx-auto" style="max-width: 220px; --fn-aspect-ratio: calc(126 / 196 * 100%)">
+            <img src="{%static 'front/assets/img/404/traffic-cones.png'%}" loading="lazy" alt="Traffic cones" class="img-fluid opacity-75 hover-scale">
+          </div>
+          <!-- Decorative elements -->
+          <div class="position-absolute top-50 start-100 translate-middle-y d-none d-sm-block">
+            <span class="display-1 fw-bold text-primary opacity-10">404</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error message with better typography -->
+      <div class="text-center mb-5">
+        <h1 class="display-6 fw-bold text-dark mb-3">Page not found</h1>
+        <p class="text-secondary px-lg-4">Sorry, the page you're looking for doesn't exist or has been moved. Let's get you back on track.</p>
+      </div>
+
+      <!-- Search or navigation options -->
+      <div class="bg-light rounded-4 p-4 p-md-5 mb-5">
+        <div class="row g-4">
+          <div class="col-md-8">
+            <div class="position-relative">
+              <i class="fi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
+              <input type="text" class="form-control form-control-lg ps-5" placeholder="Search for services...">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <a href="/" class="btn btn-primary btn-lg w-100 h-100 d-flex align-items-center justify-content-center">
+              <i class="fi-home me-2"></i>Go to homepage
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick links section with improved card design -->
+      <div class="mb-4">
+        <h6 class="text-uppercase text-secondary fw-semibold small mb-4">Popular destinations</h6>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card h-100 border-0 bg-light hover-shadow transition">
+              <div class="card-body">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="bg-white rounded-3 p-3">
+                    <i class="fi-copy fs-4 text-primary"></i>
+                  </div>
+                  <div>
+                    <h5 class="card-title mb-2">
+                      <a href="/" class="text-decoration-none text-dark stretched-link">Spa Services</a>
+                    </h5>
+                    <p class="card-text small text-secondary mb-0">Browse through 11L+ listings and find the best service providers.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card h-100 border-0 bg-light hover-shadow transition">
+              <div class="card-body">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="bg-white rounded-3 p-3">
+                    <i class="fi-car fs-4 text-primary"></i>
+                  </div>
+                  <div>
+                    <h5 class="card-title mb-2">
+                      <a href="/" class="text-decoration-none text-dark stretched-link">Find Contractors</a>
+                    </h5>
+                    <p class="card-text small text-secondary mb-0">Compare prices and quality to make the right choice.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card h-100 border-0 bg-light hover-shadow transition">
+              <div class="card-body">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="bg-white rounded-3 p-3">
+                    <i class="fi-users fs-4 text-primary"></i>
+                  </div>
+                  <div>
+                    <h5 class="card-title mb-2">
+                      <a href="/about" class="text-decoration-none text-dark stretched-link">About Us</a>
+                    </h5>
+                    <p class="card-text small text-secondary mb-0">Learn more about Spa India and our mission.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card h-100 border-0 bg-light hover-shadow transition">
+              <div class="card-body">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="bg-white rounded-3 p-3">
+                    <i class="fi-help-circle fs-4 text-primary"></i>
+                  </div>
+                  <div>
+                    <h5 class="card-title mb-2">
+                      <a href="/help-support" class="text-decoration-none text-dark stretched-link">Help & Support</a>
+                    </h5>
+                    <p class="card-text small text-secondary mb-0">Our friendly team is here to help with all your questions.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact option -->
+      <div class="text-center mt-5 pt-3">
+        <p class="small text-secondary mb-0">
+          Can't find what you're looking for? 
+          <a href="/contact-us" class="text-primary text-decoration-none fw-semibold">
+            Contact our support <i class="fi-arrow-right ms-1 small"></i>
+          </a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- Add custom CSS for hover effects -->
+<style>
+  .hover-scale {
+    transition: transform 0.3s ease;
+  }
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+  .hover-shadow {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .hover-shadow:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+    transform: translateY(-3px);
+  }
+  .opacity-10 {
+    opacity: 0.1;
+  }
+  .transition {
+    transition: all 0.3s ease;
+  }
+</style>
+
+{%endblock%}

@@ -1,0 +1,1 @@
+from spa.wsgi import application

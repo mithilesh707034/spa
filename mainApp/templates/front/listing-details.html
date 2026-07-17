@@ -1,0 +1,899 @@
+{% extends "front/index.html" %}
+{% load static %}
+{% block title %}
+{{ data.name }} | Elite Companion in {{ data.city.name }}, {{ data.city.state.name }}
+{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="Experience premium companionship with {{ data.name }} in {{ data.city.name }}, {{ data.city.state.name }}. Book your exclusive encounter today.">
+{% endblock %}
+
+{% block meta_keyword %}
+<meta name="keywords" content="{{ data.name }}, elite companion, escort {{ data.city.name }}, premium escort service, luxury companionship">
+{% endblock %}
+
+{% block seo_content %}
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+<meta name="author" content="Exclusive Companions">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Exclusive Companions">
+<meta property="og:type" content="business.business">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta property="og:title" content="{{ data.name }} | Elite Companion in {{ data.city.name }}">
+<meta property="og:description" content="Experience premium companionship with {{ data.name }} in {{ data.city.name }}. Discretion, elegance, and unforgettable encounters await.">
+{% if data.image %}
+<meta property="og:image" content="{{ data.image.url }}">
+<meta name="twitter:image" content="{{ data.image.url }}">
+{% else %}
+<meta property="og:image" content="{{ data.image1 }}">
+<meta name="twitter:image" content="{{ data.image1 }}">
+{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0705">
+{% endblock %}
+
+{% block schema_markup %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "{{ data.name|escapejs }}",
+  "url": "{{ request.build_absolute_uri }}",
+  "image": "{{data.image1}}",
+  "description": "{{ data.name|escapejs }} provides exclusive companionship services in {{ data.city.name }}, {{ data.city.state.name }}.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "{{ data.city.name|escapejs }}",
+    "addressRegion": "{{ data.city.state.name|escapejs }}",
+    "addressCountry": "IN"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "{{ data.city.name|escapejs }}"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<style>
+  /* Reset and base styles */
+  .companion-profile-page {
+    background: #0b0705;
+    color: #f0e6d8;
+    min-height: 100vh;
+  }
+
+  .companion-profile-page .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px 60px;
+  }
+
+  /* Breadcrumb */
+  .companion-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 24px 0;
+    list-style: none;
+    background: transparent;
+    font-size: 13px;
+  }
+  .companion-breadcrumb li {
+    display: flex;
+    align-items: center;
+    color: #7a6e5e;
+  }
+  .companion-breadcrumb li a {
+    color: #b8944a;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .companion-breadcrumb li a:hover {
+    color: #d9b86c;
+  }
+  .companion-breadcrumb .separator {
+    color: #3a2e1e;
+    margin: 0 4px;
+  }
+  .companion-breadcrumb .active {
+    color: #f0e6d8;
+    font-weight: 500;
+  }
+
+  /* Profile Header */
+  .companion-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(184, 148, 74, 0.12);
+    flex-wrap: wrap;
+  }
+  .companion-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #b8944a;
+    flex-shrink: 0;
+  }
+  .companion-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .companion-info {
+    flex: 1;
+    min-width: 200px;
+  }
+  .companion-name-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .companion-name-row h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #f0e6d8;
+    margin: 0;
+    letter-spacing: -0.3px;
+  }
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #b8944a;
+    color: #0b0705;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .verified-badge i {
+    font-size: 12px;
+  }
+  .companion-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: #b8aa9a;
+  }
+  .companion-meta .rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .companion-meta .rating i {
+    color: #d9b86c;
+  }
+  .companion-meta .rating .value {
+    color: #f0e6d8;
+    font-weight: 500;
+  }
+  .companion-meta .rating .count {
+    color: #7a6e5e;
+    font-size: 12px;
+  }
+  .companion-meta .member-since {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .companion-meta .member-since i {
+    color: #b8944a;
+    font-size: 13px;
+  }
+
+  /* --- Carousel Styles --- */
+  .carousel-wrapper {
+    position: relative;
+    margin-bottom: 40px;
+  }
+
+  .carousel-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #14100c;
+  }
+
+  .carousel-slides {
+    display: flex;
+    transition: transform 0.5s ease;
+    will-change: transform;
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    height: 500px;
+    flex-shrink: 0;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Navigation Arrows */
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(11, 7, 5, 0.6);
+    border: none;
+    color: #f0e6d8;
+    font-size: 28px;
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    backdrop-filter: blur(2px);
+    transition: background 0.2s;
+    line-height: 1;
+  }
+
+  .carousel-arrow:hover {
+    background: rgba(184, 148, 74, 0.8);
+  }
+
+  .carousel-arrow.prev {
+    left: 12px;
+  }
+
+  .carousel-arrow.next {
+    right: 12px;
+  }
+
+  /* Dots */
+  .carousel-dots {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+
+  .carousel-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .carousel-dots .dot.active {
+    background: #b8944a;
+  }
+
+  /* Enquiry Button (top‑right) */
+  .enquiry-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 20;
+    background: #b8944a;
+    color: #0b0705;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .enquiry-btn:hover {
+    background: #d9b86c;
+    transform: scale(1.02);
+    color: #0b0705;
+  }
+
+  /* --- End Carousel --- */
+
+  /* Layout */
+  .companion-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 48px;
+  }
+
+  /* Sections */
+  .companion-section {
+    margin-bottom: 40px;
+  }
+  .companion-section-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #f0e6d8;
+    margin: 0 0 16px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(184, 148, 74, 0.12);
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .details-grid .detail-group h6 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #b8944a;
+    margin: 0 0 6px 0;
+    font-weight: 600;
+  }
+  .details-grid .detail-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    color: #b8aa9a;
+  }
+  .details-grid .detail-group ul li {
+    padding: 2px 0;
+  }
+  .details-grid .detail-group ul li .label {
+    color: #7a6e5e;
+  }
+  .details-grid .detail-group ul li .value {
+    color: #f0e6d8;
+    font-weight: 500;
+  }
+  .details-grid .detail-group ul li a {
+    color: #d9b86c;
+    text-decoration: none;
+  }
+  .details-grid .detail-group ul li a:hover {
+    color: #f0ddb8;
+  }
+
+  .availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(184, 148, 74, 0.12);
+    color: #d9b86c;
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-weight: 400;
+  }
+  .availability-badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #52b788;
+    display: inline-block;
+  }
+
+  .services-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .services-tags .tag {
+    background: rgba(184, 148, 74, 0.08);
+    border: 0.5px solid rgba(184, 148, 74, 0.12);
+    color: #b8aa9a;
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    transition: all 0.2s;
+  }
+  .services-tags .tag:hover {
+    background: rgba(184, 148, 74, 0.15);
+    color: #f0e6d8;
+    border-color: #b8944a;
+  }
+  .services-tags .more {
+    color: #7a6e5e;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+  }
+
+  .about-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #b8aa9a;
+  }
+  .about-text strong {
+    color: #d9b86c;
+  }
+
+  /* Sidebar */
+  .companion-sidebar {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+  .enquiry-card {
+    background: #14100c;
+    border: 0.5px solid rgba(184, 148, 74, 0.12);
+    border-radius: 16px;
+    padding: 28px 24px;
+  }
+  .enquiry-card h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    color: #f0e6d8;
+    margin: 0 0 4px 0;
+  }
+  .enquiry-card p.sub {
+    font-size: 13px;
+    color: #7a6e5e;
+    margin: 0 0 20px 0;
+  }
+  .enquiry-card .form-group {
+    margin-bottom: 14px;
+  }
+  .enquiry-card .form-group label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #7a6e5e;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .enquiry-card .form-control {
+    width: 100%;
+    background: #0b0705;
+    border: 0.5px solid rgba(184, 148, 74, 0.15);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #f0e6d8;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .enquiry-card .form-control:focus {
+    border-color: #b8944a;
+    box-shadow: 0 0 0 3px rgba(184, 148, 74, 0.1);
+  }
+  .enquiry-card .form-control::placeholder {
+    color: #3a2e1e;
+  }
+  .enquiry-card textarea.form-control {
+    resize: vertical;
+    min-height: 80px;
+  }
+  .enquiry-card .btn-submit {
+    width: 100%;
+    background: #b8944a;
+    color: #0b0705;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-top: 4px;
+  }
+  .enquiry-card .btn-submit:hover {
+    background: #d9b86c;
+    transform: translateY(-1px);
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .carousel-slide {
+      height: 300px;
+    }
+    .carousel-arrow {
+      font-size: 22px;
+      padding: 8px 14px;
+    }
+    .enquiry-btn {
+      padding: 8px 16px;
+      font-size: 13px;
+      top: 12px;
+      right: 12px;
+    }
+    .companion-layout {
+      grid-template-columns: 1fr;
+    }
+    .companion-sidebar {
+      position: static;
+    }
+    .details-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .companion-profile-page .container {
+      padding: 16px;
+    }
+    .companion-header {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .companion-name-row {
+      justify-content: center;
+    }
+    .companion-meta {
+      justify-content: center;
+    }
+    .carousel-slide {
+      height: 220px;
+    }
+    .carousel-arrow {
+      font-size: 18px;
+      padding: 6px 10px;
+    }
+    .enquiry-btn {
+      padding: 6px 12px;
+      font-size: 11px;
+      top: 8px;
+      right: 8px;
+    }
+    .details-grid {
+      grid-template-columns: 1fr;
+    }
+    .companion-name-row h1 {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<div class="companion-profile-page">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <ol class="companion-breadcrumb">
+      <li><a href="/">Home</a></li>
+      <li class="separator">›</li>
+      {% with data.services.all|first as service %}
+        {% if service %}
+          <li><a href="/{{ data.city.state.slug }}/{{ data.city.slug }}/{{ service.slug }}/">{{ service.name }}</a></li>
+          <li class="separator">›</li>
+        {% endif %}
+      {% endwith %}
+      <li class="active">{{ data.name }}</li>
+    </ol>
+
+    <!-- Profile Header -->
+    <div class="companion-header">
+      <div class="companion-info">
+        <div class="companion-name-row">
+          <h1>{{ data.name }}</h1>
+          <span class="verified-badge">
+            <i class="fi-shield"></i> Verified
+          </span>
+        </div>
+        <div class="companion-meta">
+          <span class="rating">
+            <i class="fi-star-filled"></i>
+            <span class="value">{{ data.rating|default:"4.0" }}</span>
+            <span class="count">({{ data.reviews_count|default:"50" }})</span>
+          </span>
+          <span class="member-since">
+            <i class="fi-calendar"></i>
+            Member since {{ data.created_at|date:"F Y"|default:"April 2026" }}
+          </span>
+          <span class="availability-badge">
+            <span class="dot"></span>
+            Available now
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel Gallery -->
+    <div class="carousel-wrapper">
+      <div class="carousel-container" id="companionCarousel">
+        <!-- Slides -->
+        <div class="carousel-slides">
+          {% if data.image1 %}
+          <div class="carousel-slide active">
+            <img src="{{ data.image1 }}" alt="{{ data.name }} - Image 1">
+          </div>
+          {% endif %}
+          {% if data.image2 %}
+          <div class="carousel-slide">
+            <img src="{{ data.image2 }}" alt="{{ data.name }} - Image 2">
+          </div>
+          {% endif %}
+          {% if data.image3 %}
+          <div class="carousel-slide">
+            <img src="{{ data.image3 }}" alt="{{ data.name }} - Image 3">
+          </div>
+          {% endif %}
+          {% if data.image4 %}
+          <div class="carousel-slide">
+            <img src="{{ data.image4 }}" alt="{{ data.name }} - Image 4">
+          </div>
+          {% endif %}
+          {% if data.image5 %}
+          <div class="carousel-slide">
+            <img src="{{ data.image5 }}" alt="{{ data.name }} - Image 5">
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="carousel-arrow prev" aria-label="Previous">❮</button>
+        <button class="carousel-arrow next" aria-label="Next">❯</button>
+
+        <!-- Dots -->
+        <div class="carousel-dots">
+          {% if data.image1 %}<span class="dot active" data-index="0"></span>{% endif %}
+          {% if data.image2 %}<span class="dot" data-index="1"></span>{% endif %}
+          {% if data.image3 %}<span class="dot" data-index="2"></span>{% endif %}
+          {% if data.image4 %}<span class="dot" data-index="3"></span>{% endif %}
+          {% if data.image5 %}<span class="dot" data-index="4"></span>{% endif %}
+        </div>
+
+        <!-- Enquiry Button (top‑right) -->
+        <a href="#enquiryForm" class="enquiry-btn">
+          <i class="fi-heart"></i> Enquire Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="companion-layout">
+
+      <!-- Left Column -->
+      <div class="companion-content">
+
+        <!-- Details -->
+        <section class="companion-section">
+          <h2 class="companion-section-title">Companion Details</h2>
+          <div class="details-grid">
+            <div class="detail-group">
+              <h6>Profile</h6>
+              <ul>
+                <li><span class="label">Name</span> <span class="value">{{ data.name }}</span></li>
+                <li><span class="label">Based in</span> <span class="value">{{ data.city.name }}</span></li>
+              </ul>
+            </div>
+            <div class="detail-group">
+              <h6>Contact</h6>
+              <ul>
+                <li><span class="label">Phone</span> <a href="tel:+91 62020 05500">+91 62020 05500</a></li>
+              </ul>
+            </div>
+            <div class="detail-group">
+              <h6>Availability</h6>
+              <ul>
+                <li>Mon–Sat: 24 hours</li>
+                <li>Sunday: 24 hours</li>
+                <li style="margin-top:4px;"><span class="availability-badge"><span class="dot"></span> Available now</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section class="companion-section">
+          <h2 class="companion-section-title">About <span style="color:#d9b86c;">{{ data.name }}</span></h2>
+          <div class="about-text">
+            {{ data.aboutus|safe|default:"An elite companion offering unforgettable experiences with charm, intelligence, and elegance. Every encounter is crafted to exceed expectations with discretion and sophistication." }}
+          </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="companion-section">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:8px;">
+            <h2 class="companion-section-title" style="border-bottom:none; padding-bottom:0; margin-bottom:0;">Client Reviews</h2>
+            <button type="button" class="btn" style="background:#b8944a; color:#0b0705; border:none; border-radius:8px; padding:8px 18px; font-size:13px; font-weight:500; transition:background 0.2s;" 
+                    onmouseover="this.style.background='#d9b86c'" onmouseout="this.style.background='#b8944a'">
+              <i class="fi-edit-3 me-1"></i> Add review
+            </button>
+          </div>
+
+          <!-- Rating Summary -->
+          <div style="display:grid; grid-template-columns:auto 1fr; gap:24px; background:#14100c; border-radius:12px; padding:20px 24px; margin-bottom:20px; border:0.5px solid rgba(184,148,74,0.06);">
+            <div style="text-align:center; padding-right:20px; border-right:0.5px solid rgba(184,148,74,0.1);">
+              <div style="font-size:32px; font-weight:600; color:#f0e6d8; font-family:'Cormorant Garamond',serif;">4.8</div>
+              <div style="display:flex; gap:2px; justify-content:center; margin:4px 0;">
+                <i class="fi-star-filled" style="color:#d9b86c; font-size:14px;"></i>
+                <i class="fi-star-filled" style="color:#d9b86c; font-size:14px;"></i>
+                <i class="fi-star-filled" style="color:#d9b86c; font-size:14px;"></i>
+                <i class="fi-star-filled" style="color:#d9b86c; font-size:14px;"></i>
+                <i class="fi-star-filled" style="color:#d9b86c; font-size:14px;"></i>
+              </div>
+              <div style="font-size:12px; color:#7a6e5e;">124 reviews</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; justify-content:center;">
+              {% for star in "54321"|make_list %}
+              <div style="display:flex; align-items:center; gap:8px; font-size:12px;">
+                <span style="color:#b8aa9a; min-width:24px;">{{ star }}</span>
+                <i class="fi-star-filled" style="color:#d9b86c; font-size:11px;"></i>
+                <div style="flex:1; height:4px; background:rgba(255,255,255,0.05); border-radius:999px; overflow:hidden;">
+                  <div style="height:100%; background:#d9b86c; border-radius:999px; width:{% if star == '5' %}85{% elif star == '4' %}10{% elif star == '3' %}3{% elif star == '2' %}1.6{% else %}0.8{% endif %}%;"></div>
+                </div>
+                <span style="color:#7a6e5e; min-width:32px; text-align:right;">
+                  {% if star == '5' %}105{% elif star == '4' %}12{% elif star == '3' %}4{% elif star == '2' %}2{% else %}1{% endif %}
+                </span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Review List -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            {% for review in data.reviews.all|slice:":3" %}
+            <div style="background:#14100c; border:0.5px solid rgba(184,148,74,0.05); border-radius:12px; padding:16px 20px;">
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:4px;">
+                <strong style="color:#f0e6d8; font-size:14px;">{{ review.user_name|default:"Client" }}</strong>
+                <span style="color:#7a6e5e; font-size:11px;">{{ review.created_at|date:"F d, Y"|default:"April 2026" }}</span>
+              </div>
+              <div style="display:flex; gap:2px; margin-bottom:6px;">
+                {% for i in "12345"|make_list %}
+                  <i class="fi-star{% if forloop.counter <= review.rating %}-filled{% endif %}" style="color:{% if forloop.counter <= review.rating %}#d9b86c{% else %}#2a1e0e{% endif %}; font-size:13px;"></i>
+                {% endfor %}
+              </div>
+              <p style="color:#b8aa9a; font-size:13px; margin:0; line-height:1.6;">{{ review.comment|default:"An absolutely wonderful experience. Highly recommended!" }}</p>
+            </div>
+            {% empty %}
+            <div style="text-align:center; padding:30px; color:#7a6e5e; background:#14100c; border-radius:12px; border:0.5px solid rgba(184,148,74,0.05);">
+              <i class="fi-chat" style="font-size:28px; color:#3a2e1e; display:block; margin-bottom:8px;"></i>
+              No reviews yet. Be the first to share your experience!
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sidebar -->
+      <div class="companion-sidebar">
+        <div class="enquiry-card">
+          <h3>Book an Experience</h3>
+          <p class="sub">Fill out the form to book your exclusive encounter</p>
+
+          <form id="enquiryForm" novalidate>
+            {% csrf_token %}
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" name="name" class="form-control" placeholder="Enter your name" required minlength="3">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" name="phone" class="form-control" placeholder="10-digit phone number" required 
+                     pattern="[6-9][0-9]{9}" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+            </div>
+            <div class="form-group">
+              <label>Select Service</label>
+              <select name="service" class="form-control" required>
+                <option value="">Choose a service</option>
+                {% for service in data.services.all %}
+                <option value="{{ service.name }}" selected>{{ service.name }}</option>
+                {% empty %}
+                <option value="">No services available</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Your Message</label>
+              <textarea name="message" class="form-control" placeholder="Tell us about your preferences..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">
+              <i class="fi-heart me-1"></i> Send Enquiry
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Carousel functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const container = document.getElementById('companionCarousel');
+    if (!container) return;
+    const slides = container.querySelectorAll('.carousel-slide');
+    const dots = container.querySelectorAll('.dot');
+    const prevBtn = container.querySelector('.carousel-arrow.prev');
+    const nextBtn = container.querySelector('.carousel-arrow.next');
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+    if (totalSlides === 0) return;
+
+    function goTo(index) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      currentIndex = index;
+      const offset = -index * 100;
+      container.querySelector('.carousel-slides').style.transform = 'translateX(' + offset + '%)';
+      dots.forEach(function(dot, i) {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    // Event listeners
+    if (prevBtn) prevBtn.addEventListener('click', function() { goTo(currentIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function() { goTo(currentIndex + 1); });
+    dots.forEach(function(dot, i) {
+      dot.addEventListener('click', function() { goTo(i); });
+    });
+
+    // Auto‑play
+    var interval = setInterval(function() { goTo(currentIndex + 1); }, 5000);
+    container.addEventListener('mouseenter', function() { clearInterval(interval); });
+    container.addEventListener('mouseleave', function() {
+      interval = setInterval(function() { goTo(currentIndex + 1); }, 5000);
+    });
+
+    // Enquiry button scroll
+    var enquiryBtn = document.querySelector('.enquiry-btn');
+    if (enquiryBtn) {
+      enquiryBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        var form = document.getElementById('enquiryForm');
+        if (form) {
+          form.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+  });
+
+  // Enquiry form submission (unchanged)
+  document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = this;
+    const name = form.querySelector('input[name="name"]');
+    const phone = form.querySelector('input[name="phone"]');
+    const service = form.querySelector('select[name="service"]');
+    const message = form.querySelector('textarea[name="message"]');
+
+    let valid = true;
+    if (!name.value.trim() || name.value.trim().length < 3) { name.style.borderColor = '#d9b86c'; valid = false; } else { name.style.borderColor = ''; }
+    if (!phone.value || !/^[6-9]\d{9}$/.test(phone.value)) { phone.style.borderColor = '#d9b86c'; valid = false; } else { phone.style.borderColor = ''; }
+    if (!service.value) { service.style.borderColor = '#d9b86c'; valid = false; } else { service.style.borderColor = ''; }
+    if (!message.value.trim()) { message.style.borderColor = '#d9b86c'; valid = false; } else { message.style.borderColor = ''; }
+
+    if (!valid) return;
+
+    const formData = new FormData(form);
+    fetch('/submit-enquiry/', {
+      method: 'POST',
+      body: formData,
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'success') {
+        alert('Your enquiry has been submitted successfully!');
+        form.reset();
+        form.querySelectorAll('.form-control').forEach(el => el.style.borderColor = '');
+      } else {
+        alert('Something went wrong. Please try again.');
+      }
+    })
+    .catch(() => alert('Network error. Please try later.'));
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% for item in services %}
+<article class="card hover-effect-opacity h-100">
+  <div class="card-img-top position-relative bg-body-tertiary overflow-hidden">
+    <a href="/{{state|slugify|default:'delhi'}}/{{city|slugify|default:'new-delhi'}}/{{ item.slug }}/">
+      <div class="ratio d-block" style="--fn-aspect-ratio: calc(248 / 362 * 100%)">
+        <img src="{{ item.image }}" loading="lazy" alt="{{ item.name }}" class="hover-effect-target object-fit-cover">
+      </div>
+    </a>
+  </div>
+
+  <div class="card-body p-3">
+    <h3 class="fs-sm fw-normal text-body mb-2">
+      <a class="stretched-link text-body" href="/{{state|slugify|default:'delhi'}}/{{city|slugify|default:'new-delhi'}}/{{ item.slug }}/">
+        {{ item.name }}
+      </a>
+    </h3>
+  </div>
+</article>
+{% endfor %}

@@ -1,0 +1,489 @@
+{% extends 'superadmin/index.html' %}
+{% load static %}
+{% block body %}
+
+<div class="w-100">
+    <div class="container-fluid">
+        <h3 class="text-center mb-4">Business Registration Report</h3>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-primary text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50 mb-2">Total Businesses</h6>
+                                <h3 class="mb-0">{{ statistics.total_businesses }}</h3>
+                            </div>
+                            <i class="fas fa-building fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-success text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50 mb-2">Average per Period</h6>
+                                <h3 class="mb-0">{{ statistics.avg_per_period }}</h3>
+                            </div>
+                            <i class="fas fa-chart-line fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-info text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50 mb-2">Growth Rate</h6>
+                                <h3 class="mb-0 {% if statistics.growth_rate < 0 %}text-danger{% endif %}">
+                                    {{ statistics.growth_rate }}%
+                                </h3>
+                            </div>
+                            <i class="fas fa-{% if statistics.growth_rate > 0 %}arrow-up{% else %}arrow-down{% endif %} fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-warning text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50 mb-2">Peak Period</h6>
+                                <h3 class="mb-0">{{ statistics.peak_value }}</h3>
+                                <small>{{ statistics.peak_period }}</small>
+                            </div>
+                            <i class="fas fa-trophy fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Stats Row -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-secondary text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50 mb-2">Verified Businesses</h6>
+                                <h3 class="mb-0">{{ statistics.verified_total }}</h3>
+                            </div>
+                            <i class="fas fa-check-circle fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-danger text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50 mb-2">Total Periods</h6>
+                                <h3 class="mb-0">{{ statistics.total_periods }}</h3>
+                            </div>
+                            <i class="fas fa-calendar fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-dark text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50 mb-2">Max in Period</h6>
+                                <h3 class="mb-0">{{ statistics.max_value }}</h3>
+                            </div>
+                            <i class="fas fa-arrow-up fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-purple text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50 mb-2">Min in Period</h6>
+                                <h3 class="mb-0">{{ statistics.min_value }}</h3>
+                            </div>
+                            <i class="fas fa-arrow-down fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Form -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="get" action="" class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">From Date</label>
+                        <input type="date" name="from_date" class="form-control" value="{{ from_date|date:'Y-m-d' }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">To Date</label>
+                        <input type="date" name="to_date" class="form-control" value="{{ to_date|date:'Y-m-d' }}">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold">Group By</label>
+                        <select name="group_by" class="form-select" id="groupBySelect">
+                            <option value="day" {% if group_by == 'day' %}selected{% endif %}>Daily</option>
+                            <option value="week" {% if group_by == 'week' %}selected{% endif %}>Weekly</option>
+                            <option value="month" {% if group_by == 'month' %}selected{% endif %}>Monthly</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold">Chart Type</label>
+                        <select name="chart_type" class="form-select" id="chartTypeSelect">
+                            <option value="bar" {% if chart_type == 'bar' %}selected{% endif %}>Bar Chart</option>
+                            <option value="line" {% if chart_type == 'line' %}selected{% endif %}>Line Chart</option>
+                            <option value="area" {% if chart_type == 'area' %}selected{% endif %}>Area Chart</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-filter"></i> Apply
+                        </button>
+                    </div>
+                </form>
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <a href="?from_date={{ from_date|date:'Y-m-d' }}&to_date={{ to_date|date:'Y-m-d' }}&download=1&group_by={{ group_by }}" 
+                           class="btn btn-success">
+                            <i class="fas fa-download"></i> Download Excel Report
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Card -->
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Registration Trend 
+                            <small class="text-muted">({{ group_by|capfirst }} view)</small>
+                        </h5>
+                        <div>
+                            <span class="badge bg-success me-2">Registrations</span>
+                            <span class="badge bg-info">Moving Average</span>
+                        </div>
+                    </div>
+                    <div class="card-body" style="height: 500px;">
+                        <canvas id="businessChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Table -->
+        <div class="row mt-4">
+            <div class="col-xl-12">
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-table me-2"></i>
+                            Detailed Period Summary
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Period</th>
+                                        <th>Businesses Registered</th>
+                                        <th>Running Total</th>
+                                        <th>Growth vs Previous</th>
+                                        <th>Contribution %</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in labels_list %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ labels_list|slice:forloop.counter0|last }}</strong>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-success">{{ data_list|slice:forloop.counter0|last }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info">{{ running_totals_list|slice:forloop.counter0|last }}</span>
+                                        </td>
+                                        <td>
+                                            {% with growth=growth_data_list|slice:forloop.counter0|last %}
+                                                {% if growth > 0 %}
+                                                    <span class="text-success">
+                                                        <i class="fas fa-arrow-up"></i> {{ growth }}%
+                                                    </span>
+                                                {% elif growth < 0 %}
+                                                    <span class="text-danger">
+                                                        <i class="fas fa-arrow-down"></i> {{ growth }}%
+                                                    </span>
+                                                {% else %}
+                                                    <span class="text-muted">-</span>
+                                                {% endif %}
+                                            {% endwith %}
+                                        </td>
+                                        <td>
+                                            <div class="progress" style="height: 20px;">
+                                                {% with contribution=contributions_list|slice:forloop.counter0|last %}
+                                                <div class="progress-bar bg-success" 
+                                                     role="progressbar" 
+                                                     style="width: {{ contribution }}%;" 
+                                                     aria-valuenow="{{ contribution }}" 
+                                                     aria-valuemin="0" 
+                                                     aria-valuemax="100">
+                                                    {{ contribution }}%
+                                                </div>
+                                                {% endwith %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot class="table-secondary">
+                                    <tr>
+                                        <th>Total</th>
+                                        <th>{{ statistics.total_businesses }}</th>
+                                        <th>{{ statistics.total_businesses }}</th>
+                                        <th>{{ statistics.growth_rate }}%</th>
+                                        <th>100%</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js and Font Awesome -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    .opacity-50 { opacity: 0.5; }
+    .bg-purple { background-color: #6f42c1; }
+    .card { 
+        border-radius: 10px; 
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.2s, box-shadow 0.2s;
+        border: none;
+    }
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .card-header { 
+        border-bottom: 2px solid rgba(0,0,0,0.05);
+        font-weight: 600;
+        background-color: #f8f9fa;
+    }
+    .table th {
+        font-weight: 600;
+    }
+    .badge {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    .progress {
+        border-radius: 10px;
+        background-color: #e9ecef;
+    }
+    .progress-bar {
+        border-radius: 10px;
+        font-size: 11px;
+        line-height: 20px;
+    }
+    .btn-group .btn.active {
+        background-color: #4CAF50;
+        color: white;
+        border-color: #4CAF50;
+    }
+</style>
+
+<script>
+    // Parse data from Django
+    const labels = JSON.parse('{{ labels|safe }}');
+    const businessData = JSON.parse('{{ data|safe }}');
+    const movingAverage = JSON.parse('{{ moving_average|safe }}');
+    let currentChart;
+
+    function initializeChart() {
+        const ctx = document.getElementById('businessChart').getContext('2d');
+        const chartType = document.getElementById('chartTypeSelect').value;
+        
+        if (currentChart) {
+            currentChart.destroy();
+        }
+
+        // Prepare datasets
+        const datasets = [{
+            label: 'Businesses Registered',
+            data: businessData,
+            backgroundColor: chartType === 'area' ? 'rgba(25, 135, 84, 0.2)' : 'rgba(25, 135, 84, 0.7)',
+            borderColor: 'rgba(25, 135, 84, 1)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: chartType === 'area',
+            pointBackgroundColor: 'rgba(25, 135, 84, 1)',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6
+        }];
+
+        // Add moving average if available
+        if (movingAverage && movingAverage.length > 0) {
+            datasets.push({
+                label: 'Moving Average',
+                data: movingAverage,
+                backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                borderColor: 'rgba(13, 110, 253, 1)',
+                borderWidth: 2,
+                borderDash: [5, 5],
+                tension: 0.3,
+                fill: false,
+                pointRadius: 2,
+                pointHoverRadius: 4
+            });
+        }
+
+        const config = {
+            type: chartType === 'area' ? 'line' : chartType,
+            data: {
+                labels: labels,
+                datasets: datasets
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            usePointStyle: true,
+                            padding: 20,
+                            font: { size: 12, weight: 'bold' }
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        titleColor: 'white',
+                        bodyColor: 'white',
+                        borderColor: '#4CAF50',
+                        borderWidth: 2,
+                        padding: 10,
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.raw;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1,
+                            callback: function(value) {
+                                return Number.isInteger(value) ? value : null;
+                            },
+                            font: { size: 11 }
+                        },
+                        grid: { color: 'rgba(0,0,0,0.05)' },
+                        title: {
+                            display: true,
+                            text: 'Number of Businesses',
+                            font: { size: 12, weight: 'bold' }
+                        }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 45,
+                            maxTicksLimit: 12,
+                            font: { size: 10 }
+                        },
+                        title: {
+                            display: true,
+                            text: '{{ group_by|capfirst }}',
+                            font: { size: 12, weight: 'bold' }
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
+                },
+                animation: {
+                    duration: 1000,
+                    easing: 'easeInOutQuart'
+                }
+            }
+        };
+
+        currentChart = new Chart(ctx, config);
+    }
+
+    // Initialize chart on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeChart();
+        
+        // Handle chart type change
+        document.getElementById('chartTypeSelect').addEventListener('change', initializeChart);
+        
+        // Handle group by change
+        document.getElementById('groupBySelect').addEventListener('change', function() {
+            this.form.submit();
+        });
+    });
+
+    // Window resize handler
+    window.addEventListener('resize', function() {
+        if (currentChart) {
+            currentChart.resize();
+        }
+    });
+</script>
+
+<!-- Custom template filters (inline) -->
+<style>
+    /* Additional styles for better visualization */
+    .card.bg-primary { background: linear-gradient(45deg, #4e73df, #224abe); }
+    .card.bg-success { background: linear-gradient(45deg, #1cc88a, #13855c); }
+    .card.bg-info { background: linear-gradient(45deg, #36b9cc, #258391); }
+    .card.bg-warning { background: linear-gradient(45deg, #f6c23e, #dda20a); }
+    .card.bg-secondary { background: linear-gradient(45deg, #858796, #60616f); }
+    .card.bg-danger { background: linear-gradient(45deg, #e74a3b, #be2617); }
+    .card.bg-dark { background: linear-gradient(45deg, #5a5c69, #3a3b45); }
+    .card.bg-purple { background: linear-gradient(45deg, #6f42c1, #4e2a8c); }
+</style>
+
+{% endblock %}
